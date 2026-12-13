@@ -17,8 +17,9 @@ describe('navModel — 2계층 네비 그룹 구성', () => {
     expect(learnPhases.some((p) => p.path === '/hunt')).toBe(true)
   })
 
-  it('사냥하기(huntItems)는 Frontier와 표적 풀을 담는다', () => {
+  it('사냥하기(huntItems)는 조사 결과, Frontier, 표적 풀을 담는다', () => {
     const tos = huntItems.map((i) => i.to)
+    expect(tos).toContain('/hunt/results')
     expect(tos).toContain('/hunt/frontier')
     expect(tos).toContain('/hunt/pool')
   })
@@ -40,6 +41,7 @@ describe('navModel — sectionForPath 경로→섹션 판정', () => {
     expect(sectionForPath('/hunt/frontier')).toBe('hunt')
     expect(sectionForPath('/hunt/frontier/some-mission')).toBe('hunt')
     expect(sectionForPath('/hunt/pool')).toBe('hunt')
+    expect(sectionForPath('/hunt/results')).toBe('hunt')
   })
 
   it('/hunt 와 /hunt/frontier 를 혼동하지 않는다 (접두 판정의 함정)', () => {
