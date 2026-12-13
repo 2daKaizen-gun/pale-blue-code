@@ -6,7 +6,8 @@
  * tumbling and the collision risk on the way.
  */
 
-const MU = 398600.4418 // km^3/s^2
+/** Earth's gravitational parameter (km^3/s^2). */
+export const MU = 398600.4418
 export const EARTH_KM = 6378.137
 
 /** Passing below this, air drag does the rest. Also the target when sending something down. */
