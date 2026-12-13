@@ -32,6 +32,13 @@ export const huntItems: HuntItem[] = [
   { to: '/hunt/pool', emoji: '📋', label: '표적 풀', hint: '후보 별 목록' },
 ]
 
+/** 화면 전체를 3D로 채우는 경로. 제목이 없어서 모바일 메뉴 버튼 자리를 비워 둘 필요가 없다. */
+const FULL_SCREEN_PATHS = ['/solar', '/gravity', '/blackhole']
+
+export function isFullScreenPath(path: string): boolean {
+  return FULL_SCREEN_PATHS.includes(path)
+}
+
 /**
  * 주어진 경로가 어느 섹션에 속하는지. Home 등 소속 없는 경로는 null
  * (양쪽 섹션이 접힌 채로 시작 — 평소 보이는 항목 = Home + 헤더 2개).

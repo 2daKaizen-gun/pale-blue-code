@@ -5,6 +5,7 @@ import BackendStatusBanner from '../system/BackendStatusBanner'
 import {
   learnPhases,
   huntItems,
+  isFullScreenPath,
   sectionForPath,
   type NavSection,
 } from './navModel'
@@ -156,7 +157,8 @@ export default function AppLayout() {
       <main className="flex-1 min-w-0">
         {/* 백엔드가 죽었거나 잘못 설정되면 조용한 빈 화면 대신 여기서 알림 */}
         <BackendStatusBanner />
-        <div className="p-4 md:p-8">
+        {/* 모바일의 고정 메뉴 버튼이 제목을 덮지 않게 위쪽을 비운다 (3D 전체 화면은 제외) */}
+        <div className={`p-4 md:p-8 ${isFullScreenPath(pathname) ? '' : 'pt-16 md:pt-8'}`}>
         <Suspense
           fallback={
             <div className="flex min-h-[60vh] items-center justify-center">

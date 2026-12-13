@@ -81,8 +81,7 @@ export default function SurveyResultsPage() {
     .sort((a, b) => (b.events[0]?.significance ?? 0) - (a.events[0]?.significance ?? 0))
 
   return (
-    // pt-12 below md: the fixed menu button would otherwise sit on top of the title.
-    <div className="flex max-w-4xl flex-col gap-10 pt-12 md:pt-0">
+    <div className="flex max-w-4xl flex-col gap-10">
       <header>
         <h1 className="mb-3 text-3xl font-semibold text-cosmos-text">조사 결과</h1>
         <p className="mb-4 text-lg text-cosmos-text">{surveyHeadline(summary)}</p>
