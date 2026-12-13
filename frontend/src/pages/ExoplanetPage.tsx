@@ -45,7 +45,10 @@ export default function ExoplanetPage() {
         <p className="text-sm text-cosmos-muted">
           {loading
             ? '행성 카탈로그 불러오는 중…'
-            : `확인된 외계행성 ${planets.length.toLocaleString()}개 · 출처 NASA Exoplanet Archive`}
+            : error
+              ? // Not "0": an empty list here means we could not ask, not that there are none.
+                '행성 목록을 불러오지 못했습니다 · 출처 NASA Exoplanet Archive'
+              : `확인된 외계행성 ${planets.length.toLocaleString()}개 · 출처 NASA Exoplanet Archive`}
         </p>
       </header>
 
