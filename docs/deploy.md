@@ -35,7 +35,7 @@ Vite inlines `VITE_*` vars at **build time**. `frontend/src/lib/api/base.ts` rea
 3. **Redeploy** — env changes only take effect on a new build. Deployments → ⋯ →
    Redeploy, or push a commit.
 4. Verify: open the site, DevTools → Network — requests go to the Railway origin and
-   return 200; no red backend banner.
+   return 200; no backend banner.
 
 ---
 
@@ -57,7 +57,8 @@ The backend must be up, reachable, and CORS-allow the frontend origin.
 | Symptom | Likely cause |
 |---|---|
 | Site loads, every data page empty, red "설정 오류" banner | `VITE_API_BASE_URL` unset/localhost in the prod build → set it, redeploy |
-| Red "연결할 수 없어요" banner | backend down, wrong URL, or CORS blocking → check `/api/health` + allow_origins |
+| Calm "지금은 서버가 꺼져 있습니다" notice (hosted site) | backend off — expected outside a demo. If Railway **is** on: wrong URL or CORS blocking → check `/api/health` + allow_origins |
+| Red "연결할 수 없어요" banner (local dev only) | the local backend is not running → start `uvicorn` |
 | Amber "오류를 응답" banner | backend reachable but non-2xx — usually `VITE_API_BASE_URL` has a trailing `/api` or `/`, so requests double up to `/api/api/…` → 404. Value must be the **bare origin** |
 | Works locally, broken only when deployed | almost always the env var — it is build-time, so a local `.env` never reaches Vercel |
 
@@ -88,8 +89,10 @@ free tier (Trial ~$5 credit, then Hobby ~$5/mo). So the standing plan:
   that window.
   - **On:** Railway → service → Deployments → ⋯ → **Redeploy** (~1 min with cache).
   - **Off:** Railway → active deployment → ⋯ → **Remove** (stops compute billing).
-- While Railway is off, the public Vercel site correctly shows the "연결할 수 없어요"
-  banner — the frontend stays up (free); only the backend toggles.
+- While Railway is off, the public Vercel site says so in a calm notice ("지금은 서버가
+  꺼져 있습니다") and links to `/hunt/results`, which needs no backend. The frontend stays up
+  (free); only the backend toggles. Pages that never call the backend show no notice — the list is
+  `SERVER_FREE_PATHS` in `frontend/src/components/system/backendStatus.ts`.
 - ⚠️ **Auto-redeploy:** a push to `main` (including the biweekly `frontier-refresh`
   Action when a new TESS sector lands) auto-starts Railway again. To keep it fully
   off, disconnect GitHub auto-deploy on the service (then only manual Redeploy runs).

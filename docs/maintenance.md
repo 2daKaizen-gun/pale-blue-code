@@ -39,8 +39,13 @@ python ../scripts/tally_hunt.py      --pool data/pool_s0107.json
 python ../scripts/completeness_hunt.py --pool data/pool_s0107.json
 python ../scripts/earth_size_dossier.py --pool data/pool_s01*.json
 python ../scripts/expected_yield.py     --pool data/pool_s01*.json
+
+# 3) 공개 사이트의 결과 화면(/hunt/results) 갱신 — 기본은 보고서의 다섯 섹터(102–106)
+python ../scripts/export_survey.py      # 섹터를 더하려면 --pool 로 전부 적는다
 ```
 
+- `export_survey.py`가 쓴 `frontend/src/data/survey.json`은 커밋한다. 숫자가 최종 보고서와 달라지면
+  `surveyCopy.test.ts`가 일부러 실패한다 — 테스트 숫자만 고치지 말고, 보고서나 화면 문구도 같이 맞춘다.
 - fetch 실패(MAST 끊김)는 **판정이 아니다** — `not fetched`로 남고 다음 실행이 다시 시도한다.
 - 검색 한 별에 수십 초~2분. 긴 검색·재검색은 중간에 죽이지 말 것(진행 중인 별이 처음부터 다시 돈다).
 - 숫자는 손으로 세지 않는다 — 전부 캐시에서 스크립트로 (`tally_hunt.py`가 생긴 이유, sub-11-16).
@@ -73,7 +78,8 @@ cd backend  && python -m uvicorn main:app --reload --port 8000
 cd frontend && npm run dev          # http://localhost:5173 (자동으로 localhost:8000을 부름)
 ```
 
-공개 사이트(Vercel)는 백엔드 없이 뜨고, 배너로 그 사실을 알린다. 데모 때만 Railway를 켠다 —
+공개 사이트(Vercel)는 백엔드 없이 뜨고, 배너로 그 사실을 알린다. 조사 결과(`/hunt/results`)는 백엔드
+없이도 다 보인다. 데모 때만 Railway를 켠다 —
 비용과 절차는 [`deploy.md`](./deploy.md).
 
 ## 5. 검사
