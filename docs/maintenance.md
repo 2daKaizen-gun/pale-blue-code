@@ -82,7 +82,18 @@ cd frontend && npm run dev          # http://localhost:5173 (자동으로 localh
 없이도 다 보인다. 데모 때만 Railway를 켠다 —
 비용과 절차는 [`deploy.md`](./deploy.md).
 
-## 5. 검사
+## 5. 로켓 잔해 자료 갱신
+
+```bash
+python scripts/build_debris_snapshot.py     # → frontend/src/data/debris.json (커밋한다)
+```
+
+- CelesTrak에서 한 번 받아 저장한다. 같은 자료를 연달아 받지 말 것 — 받아 둔 CSV가 있으면 `--csv`로 다시 돌린다.
+- 자주 갱신할 필요는 없다. 화면은 실시간 위치가 아니라 기준일의 궤도를 보여준다.
+- 궤도가 조금씩 바뀌어 방향별 개수가 달라질 수 있다. 그러면 `disposal.test.ts`가 실패하니, 달라진 이유를
+  확인하고 숫자를 고친다.
+
+## 6. 검사
 
 ```bash
 cd backend  && python -m pytest -q

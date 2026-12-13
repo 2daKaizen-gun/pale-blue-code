@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { learnPhases, huntItems, sectionForPath } from './navModel'
+import { learnPhases, huntItems, isFullScreenPath, sectionForPath } from './navModel'
 
 describe('navModel — 2계층 네비 그룹 구성', () => {
   it('배우기(learnPhases)는 Home을 제외하고 여정 단계만 담는다', () => {
@@ -22,6 +22,13 @@ describe('navModel — 2계층 네비 그룹 구성', () => {
     expect(tos).toContain('/hunt/results')
     expect(tos).toContain('/hunt/frontier')
     expect(tos).toContain('/hunt/pool')
+  })
+})
+
+describe('navModel — isFullScreenPath', () => {
+  it('3D 화면만 전체 화면이고, 제목이 있는 화면은 메뉴 버튼 자리를 비운다', () => {
+    expect(['/solar', '/gravity', '/blackhole'].every(isFullScreenPath)).toBe(true)
+    expect(['/', '/exoplanet', '/hunt', '/hunt/results'].some(isFullScreenPath)).toBe(false)
   })
 })
 
