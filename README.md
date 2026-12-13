@@ -135,7 +135,7 @@ NASA の公開データを使って、系外惑星について学んだり、実
 **学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-テスト：pytest 247 / vitest 262（push ごとに CI で実行）
+テスト：pytest 252 / vitest 283（push ごとに CI で実行）
 
 公開サイトはフロントエンドのみです。NASA データを使う画面は、ローカルでバックエンドを起動すると動きます。
 最終報告書は韓国語です：[`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -158,7 +158,7 @@ Thresholds were set with injection–recovery tests on real light curves.
 **Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-Tests: pytest 247 / vitest 262, run in CI on every push.
+Tests: pytest 252 / vitest 283, run in CI on every push.
 
 The public site is frontend-only; the NASA-data pages need the backend running locally.
 The final report is in Korean (with an English abstract): [`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -170,6 +170,7 @@ The final report is in Korean (with an English abstract): [`docs/report/final-re
 - [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/) — 확인된 외계행성 데이터
 - [MAST](https://archive.stsci.edu/) — 케플러/TESS 원본 데이터
 - [NASA APOD API](https://api.nasa.gov) — 오늘의 우주 사진
+- [CelesTrak](https://celestrak.org/) — 지구 주변 로켓 잔해의 궤도
 - [Lightkurve](https://docs.lightkurve.org/), [Astropy](https://www.astropy.org/)
 - 칼 세이건, 『코스모스』
 - 윤성철, 『우리는 모두 별이 남긴 먼지입니다』
