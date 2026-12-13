@@ -36,6 +36,7 @@ const HuntPage = lazy(() => import('./pages/HuntPage'))
 const FrontierHubPage = lazy(() => import('./pages/FrontierHubPage'))
 const FrontierHuntPage = lazy(() => import('./pages/FrontierHuntPage'))
 const PoolTargetsPage = lazy(() => import('./pages/PoolTargetsPage'))
+const SurveyResultsPage = lazy(() => import('./pages/SurveyResultsPage'))
 
 export const router = createBrowserRouter([
   {
@@ -60,6 +61,8 @@ export const router = createBrowserRouter([
       { path: 'hunt/monotransit',       element: <Navigate to="/hunt/frontier" replace /> },
       // sub-11-5 — which pool stars are worth a hunt at all (detectable planet radius).
       { path: 'hunt/pool',              element: <PoolTargetsPage /> },
+      // sub-13-1 — what the survey found, from a committed file: works with the backend off.
+      { path: 'hunt/results',           element: <SurveyResultsPage /> },
     ],
   },
 ])

@@ -5,15 +5,27 @@ import type { HealthState } from '../../lib/api/health'
 // here so it is testable in node. Priority matters: a build-time misconfiguration
 // is the root cause and must win over the "unreachable" symptom it produces.
 
+//
+// On the hosted site the backend is switched off most of the time, on purpose (it costs
+// money; docs/deploy.md). That is a notice, not a fault (13-1): calm tone, no instructions a
+// visitor cannot follow, and a way to what does work.
+
 export interface BannerContent {
-  tone: 'error' | 'warn'
+  /** 'info' is a planned state; only 'error' and 'warn' mean something is wrong. */
+  tone: 'error' | 'warn' | 'info'
   /** Short headline. */
   title: string
   /** One line of plain-language detail. */
   detail: string
+  /** Where to go instead, when there is somewhere useful. */
+  link?: { to: string; label: string }
 }
 
 export interface BannerInput {
+  /** True for a production build (a visitor), false in local development (us). */
+  hosted: boolean
+  /** Current route: pages that never call the backend are not interrupted about it. */
+  path: string
   /** From base.ts: the build shipped an unusable backend origin. */
   misconfigured: boolean
   /** The reason string that accompanies a misconfiguration, if any. */
@@ -22,11 +34,20 @@ export interface BannerInput {
   health: HealthState | null
 }
 
+const SERVER_FREE_PATHS = ['/solar', '/gravity', '/blackhole', '/hunt/results']
+
 /**
  * Decide the banner to show, or null for "everything's fine / still checking".
  * Order is deliberate: misconfiguration (root cause) > unreachable > error.
+ * A misconfigured build shows on every page: it is a broken deploy, whoever is looking.
  */
-export function backendBanner({ misconfigured, reason, health }: BannerInput): BannerContent | null {
+export function backendBanner({
+  hosted,
+  path,
+  misconfigured,
+  reason,
+  health,
+}: BannerInput): BannerContent | null {
   if (misconfigured) {
     return {
       tone: 'error',
@@ -37,12 +58,24 @@ export function backendBanner({ misconfigured, reason, health }: BannerInput): B
     }
   }
 
+  if (SERVER_FREE_PATHS.includes(path)) return null
+
+  if (health === 'unreachable' && hosted) {
+    return {
+      tone: 'info',
+      title: '지금은 서버가 꺼져 있습니다',
+      detail:
+        '운영비 때문에 평소에는 꺼 둡니다. 외계행성, 광도곡선, 사냥 화면은 쉬고 있고, 태양계와 중력, 블랙홀은 그대로 볼 수 있습니다.',
+      link: { to: '/hunt/results', label: '별 조사 결과 보기' },
+    }
+  }
+
   if (health === 'unreachable') {
     return {
       tone: 'error',
       title: '백엔드에 연결할 수 없어요',
       detail:
-        '행성·광도곡선·사냥 기능이 지금 동작하지 않습니다. 백엔드 서버가 켜져 있는지, 주소가 맞는지 확인해 주세요.',
+        '백엔드 서버가 켜져 있는지 확인해 주세요. backend 폴더에서 python -m uvicorn main:app --port 8000',
     }
   }
 

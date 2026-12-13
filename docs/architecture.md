@@ -67,7 +67,8 @@ pale-blue-code/
 │   ├── measure_binning_floor.py     감도 레버 4 — binning ↔ floor (sub-11-25, null)
 │   ├── earth_size_dossier.py        지구크기 감도 표적 + 실측 floor + 후속확인 경로 (결정 D)
 │   ├── predict_earth_reach.py       안 본 별의 지구크기 도달 예측 + held-out 실력 보고 (넓히기)
-│   └── expected_yield.py            기대 수율 — 발생률×기하×관측시간×실측감도 (Phase 12)
+│   ├── expected_yield.py            기대 수율 — 발생률×기하×관측시간×실측감도 (Phase 12)
+│   └── export_survey.py             조사 결과를 사이트용 JSON으로 — 백엔드 없이 보기 (Phase 13)
 │
 ├── docs/
 │   ├── deploy.md                    배포·운영·비용 런북
@@ -89,6 +90,7 @@ pale-blue-code/
 │   └── src/
 │       ├── pages/                   Phase별 페이지
 │       ├── components/              공통 컴포넌트
+│       ├── data/                    정적 자료 — 행성·프리셋, survey.json(조사 결과, 스크립트가 생성)
 │       ├── lib/
 │       │   ├── physics/             N-body 적분기
 │       │   └── api/                 백엔드 클라이언트

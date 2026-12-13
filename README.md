@@ -25,7 +25,8 @@ NASA 공개 데이터로 외계행성을 공부하고, 직접 찾아보는 웹 �
 이름은 칼 세이건의 *Pale Blue Dot*에서 따왔습니다.
 
 공개 사이트는 프론트엔드만 상시로 떠 있습니다. 태양계·중력·블랙홀 화면은 바로 되지만, NASA 데이터를 쓰는
-화면(외계행성 DB·광도곡선·BLS·사냥)은 백엔드가 필요합니다. 백엔드는 비용 때문에 평소엔 꺼 두고 있어서,
+화면(외계행성 DB·광도곡선·BLS·사냥)은 백엔드가 필요합니다. 조사 결과는 백엔드 없이
+[바로 볼 수 있습니다](https://pale-blue-code.vercel.app/hunt/results). 백엔드는 비용 때문에 평소엔 꺼 두고 있어서,
 전부 보려면 아래 [시작하기](#시작하기)대로 로컬에서 실행해 주세요.
 
 ## 결과
@@ -134,7 +135,7 @@ NASA の公開データを使って、系外惑星について学んだり、実
 **学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-テスト：pytest 244 / vitest 250（push ごとに CI で実行）
+テスト：pytest 247 / vitest 262（push ごとに CI で実行）
 
 公開サイトはフロントエンドのみです。NASA データを使う画面は、ローカルでバックエンドを起動すると動きます。
 最終報告書は韓国語です：[`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -157,7 +158,7 @@ Thresholds were set with injection–recovery tests on real light curves.
 **Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-Tests: pytest 244 / vitest 250, run in CI on every push.
+Tests: pytest 247 / vitest 262, run in CI on every push.
 
 The public site is frontend-only; the NASA-data pages need the backend running locally.
 The final report is in Korean (with an English abstract): [`docs/report/final-report.md`](./docs/report/final-report.md)
