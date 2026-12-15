@@ -44,6 +44,47 @@ export function advance(seconds: number, frameSec: number, speed: Speed): number
   return seconds + Math.min(frameSec, MAX_FRAME_SEC) * speed
 }
 
+/** At the top speed the view would go round the Earth every five seconds: too fast to watch. */
+export function canFollow(speed: Speed): boolean {
+  return speed <= 300
+}
+
+/** The camera stays this far from the poles (radians), where "up" would spin around. */
+const MAX_CAMERA_LAT = 45 * RAD
+/** How fast the camera closes in on the object: higher is quicker (per second of watching). */
+const FOLLOW_RATE = 2.5
+
+/**
+ * Where the camera goes next to keep an object in sight: same distance from the Earth, turned
+ * towards the side the object is on.
+ *
+ * These orbits pass close to the poles, where the longitude jumps to the other side in moments. The
+ * object stays in view from 45 degrees of latitude all the while, so the camera turns less the
+ * nearer the object is to the pole, and makes up for it on the way down instead of whipping round.
+ *
+ * `frameSec` of Infinity goes straight there, for anyone who asked for less motion.
+ */
+export function followCamera(camera: Vec3, target: Vec3, frameSec: number): Vec3 {
+  const distance = Math.hypot(...camera)
+  const lat = Math.asin(camera[1] / distance)
+  const lon = Math.atan2(camera[0], camera[2])
+  const targetLat = Math.asin(target[1] / Math.hypot(...target))
+  const wantedLat = Math.min(MAX_CAMERA_LAT, Math.max(-MAX_CAMERA_LAT, targetLat))
+  const turn = Math.atan2(target[0], target[2]) - lon
+  const shortest = Math.atan2(Math.sin(turn), Math.cos(turn))
+
+  const jump = frameSec === Infinity
+  const t = Math.min(frameSec, MAX_FRAME_SEC)
+  const ease = (rate: number) => (jump ? 1 : 1 - Math.exp(-rate * t))
+  const nextLat = lat + (wantedLat - lat) * ease(FOLLOW_RATE)
+  const nextLon = lon + shortest * ease(FOLLOW_RATE * Math.cos(targetLat) ** 2)
+  return [
+    distance * Math.cos(nextLat) * Math.sin(nextLon),
+    distance * Math.sin(nextLat),
+    distance * Math.cos(nextLat) * Math.cos(nextLon),
+  ]
+}
+
 /** True when the Earth (radius 1, at the origin) stands between the camera and the point. */
 export function isBehindEarth(camera: Vec3, point: Vec3): boolean {
   const d = [point[0] - camera[0], point[1] - camera[1], point[2] - camera[2]]

@@ -11,8 +11,8 @@ import {
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Line, OrbitControls, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
-import { orbitPath } from '../../lib/debris/orbit'
-import { advance, earthAngle, toScene, type Speed } from '../../lib/debris/scene'
+import { orbitPath, orbitPosition } from '../../lib/debris/orbit'
+import { advance, earthAngle, followCamera, toScene, type Speed } from '../../lib/debris/scene'
 import { DebrisPoints, type Pick } from './DebrisPoints'
 import { DIRECTION_COLOR, type DebrisRow } from './debrisCopy'
 
@@ -39,6 +39,10 @@ interface Props {
   selected: DebrisRow
   onSelect: (id: number) => void
   speed: Speed
+  following: boolean
+  /** Turning the globe by hand takes the view back. */
+  onTurn: () => void
+  reducedMotion: boolean
   /** The browser took the drawing context away: the page goes on without 3D. */
   onLost: () => void
 }
@@ -81,6 +85,29 @@ function SelectedOrbit({ row }: { row: DebrisRow }) {
   return <Line points={points} color={DIRECTION_COLOR[row.disposal.direction]} lineWidth={1.5} />
 }
 
+/** Keeps the selected object on the near side of the Earth. */
+function Follower({
+  row,
+  timeRef,
+  reducedMotion,
+}: {
+  row: DebrisRow
+  timeRef: React.RefObject<number>
+  reducedMotion: boolean
+}) {
+  const invalidate = useThree((s) => s.invalidate)
+  useEffect(() => invalidate(), [row, invalidate])
+  useFrame(({ camera }, delta) => {
+    const from = camera.position.toArray()
+    const to = followCamera(from, toScene(orbitPosition(row, timeRef.current)), reducedMotion ? Infinity : delta)
+    camera.position.set(...to)
+    camera.lookAt(0, 0, 0)
+    // While paused, frames are drawn only on request: keep asking until the camera has arrived.
+    if (Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) > 1e-4) invalidate()
+  })
+  return null
+}
+
 function ContextGuard({ onLost }: { onLost: () => void }) {
   const canvas = useThree((s) => s.gl.domElement)
   useEffect(() => {
@@ -97,6 +124,9 @@ export default function DebrisScene({
   selected,
   onSelect,
   speed,
+  following,
+  onTurn,
+  reducedMotion,
   onLost,
 }: Props) {
   const timeRef = useRef(0)
@@ -121,6 +151,12 @@ export default function DebrisScene({
   }
 
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
+    if (following && e.buttons !== 0) {
+      const dx = Math.abs(e.clientX - pressRef.current.x)
+      const dy = Math.abs(e.clientY - pressRef.current.y)
+      // A finger moving up or down is scrolling the page, not turning the globe.
+      if ((dx > DRAG_PX && dx > dy) || (!pressRef.current.touch && dy > DRAG_PX)) onTurn()
+    }
     if (e.pointerType !== 'mouse' || e.buttons !== 0) return
     e.currentTarget.style.cursor = pickAt(e, REACH_PX.mouse) === null ? 'grab' : 'pointer'
   }
@@ -160,6 +196,7 @@ export default function DebrisScene({
           pickRef={pickRef}
         />
         <SelectedOrbit row={selected} />
+        {following && <Follower row={selected} timeRef={timeRef} reducedMotion={reducedMotion} />}
         {/* The texture suspends here, so the canvas itself is never unmounted while it loads. */}
         <Suspense fallback={null}>
           <Earth epochMs={Date.parse(epoch)} timeRef={timeRef} />
