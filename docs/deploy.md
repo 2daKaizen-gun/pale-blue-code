@@ -90,7 +90,7 @@ free tier (Trial ~$5 credit, then Hobby ~$5/mo). So the standing plan:
   - **On:** Railway → service → Deployments → ⋯ → **Redeploy** (~1 min with cache).
   - **Off:** Railway → active deployment → ⋯ → **Remove** (stops compute billing).
 - While Railway is off, the public Vercel site says so in a calm notice ("지금은 서버가
-  꺼져 있습니다") and links to `/hunt/results`, which needs no backend. The frontend stays up
+  꺼져 있습니다") and links to `/hunt/results`, which needs no backend (nor does `/debris`). The frontend stays up
   (free); only the backend toggles. Pages that never call the backend show no notice — the list is
   `SERVER_FREE_PATHS` in `frontend/src/components/system/backendStatus.ts`.
 - ⚠️ **Auto-redeploy:** a push to `main` (including the biweekly `frontier-refresh`

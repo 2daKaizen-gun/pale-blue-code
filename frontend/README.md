@@ -1,8 +1,9 @@
 # Pale Blue Code — frontend
 
 React 19 + TypeScript + Vite. The learning pages (solar system, N-body gravity,
-black hole, exoplanets, data, signal) and the hunt surfaces (repeated-transit
-hunt, frontier hub, single-transit hunt) all live here. Project overview and the
+black hole, exoplanets, data, signal, and the debris page around Earth) and the
+hunt surfaces (survey results, repeated-transit hunt, frontier hub, single-transit
+hunt) all live here. Project overview and the
 hunt's record: the root [`README.md`](../README.md).
 
 ## Run
@@ -12,7 +13,9 @@ npm ci
 npm run dev          # http://localhost:5173
 ```
 
-Backend features (planets, light curves, BLS, vetting, the hunt) need the
+The survey results (`/hunt/results`) and the debris page (`/debris`) read
+committed JSON and need no server. Backend features (planets, light curves, BLS,
+vetting, the hunt) need the
 FastAPI server on `localhost:8000` — `python -m uvicorn main:app --port 8000`
 from `../backend`. With `VITE_API_BASE_URL` unset, the app targets it
 automatically. Copy `.env.example` to `.env` for the NASA APOD key.
@@ -34,6 +37,8 @@ npm run build        # tsc -b + vite build (CI builds on Windows on purpose)
 | `src/components/layout/` | app shell, two-tier nav (배우기 · 사냥하기), backend status banner |
 | `src/lib/api/` | backend clients; `apiConfig.ts` fails loud if production points at localhost |
 | `src/lib/physics/` | N-body integrators (RK4, energy) |
+| `src/lib/debris/` | where each rocket body goes, and orbital elements to positions |
+| `src/data/` | static data; `survey.json` and `debris.json` are written by `scripts/` |
 | `src/shaders/` | GLSL for the black-hole lensing |
 | `src/store/` | Zustand stores |
 
