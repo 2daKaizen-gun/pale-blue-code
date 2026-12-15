@@ -37,6 +37,7 @@ const FrontierHubPage = lazy(() => import('./pages/FrontierHubPage'))
 const FrontierHuntPage = lazy(() => import('./pages/FrontierHuntPage'))
 const PoolTargetsPage = lazy(() => import('./pages/PoolTargetsPage'))
 const SurveyResultsPage = lazy(() => import('./pages/SurveyResultsPage'))
+const DebrisPage = lazy(() => import('./pages/DebrisPage'))
 
 export const router = createBrowserRouter([
   {
@@ -50,6 +51,8 @@ export const router = createBrowserRouter([
       { path: 'exoplanet', element: <ExoplanetPage /> },
       { path: 'data',      element: <DataPage /> },
       { path: 'signal',    element: <SignalPage /> },
+      // 배우기의 곁가지 (Phase 13): 단계(PHASES)는 아니고, 서버 없이 열린다
+      { path: 'debris',    element: <DebrisPage /> },
       { path: 'hunt',                   element: <HuntPage /> },
       // /hunt/frontier is the mission hub (Phase 10); the hunt itself carries the
       // chosen sky in :mission (kepler|tess).

@@ -6,6 +6,7 @@ import {
   learnPhases,
   huntItems,
   isFullScreenPath,
+  learnExtras,
   sectionForPath,
   type NavSection,
 } from './navModel'
@@ -117,6 +118,17 @@ export default function AppLayout() {
               >
                 <span>{phase.emoji}</span>
                 <span>{phase.title}</span>
+              </NavLink>
+            ))}
+            {/* 곁가지: 단계는 아니라서 선 아래에 따로 둔다 */}
+            <div className="my-1 border-t border-cosmos-border" />
+            {learnExtras.map((item) => (
+              <NavLink key={item.to} to={item.to} onClick={closeNav} className={linkClass}>
+                <span>{item.emoji}</span>
+                <span className="flex flex-col leading-tight">
+                  <span>{item.label}</span>
+                  <span className="text-[10px] text-cosmos-muted">{item.hint}</span>
+                </span>
               </NavLink>
             ))}
           </div>
