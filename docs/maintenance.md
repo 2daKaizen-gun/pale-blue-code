@@ -96,6 +96,10 @@ python scripts/build_debris_snapshot.py     # → frontend/src/data/debris.json 
   `components/debris/debrisCopy.test.ts`가 실패하니, 달라진 이유를 확인하고 숫자를 고친다. 화면 문구는
   개수를 자료에서 세므로 고칠 필요가 없다.
 
+3D 화면은 `/debris`에서만 내려받고, WebGL이 없거나 3D에서 오류가 나면 목록만 남는다. three.js가 첫 화면에
+섞이지 않게 나누는 설정은 `vite.config.ts`의 `codeSplitting`에 있다. 이 설정을 바꿨으면 `npm run build`와
+`npx vite preview` 뒤에 첫 화면을 열고, 개발자 도구의 네트워크 탭에서 `vendor-three`를 받지 않는지 확인한다.
+
 ## 6. 검사
 
 ```bash

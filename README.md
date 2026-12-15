@@ -53,7 +53,7 @@ TESS 섹터 102–106에서 행성 카탈로그(TOI)에 없는 작은 왜성 328
 | 블랙홀 | GLSL 셰이더로 중력 렌즈 |
 | 외계행성 DB | NASA Exoplanet Archive의 확인된 외계행성 6,000여 개 |
 | 광도곡선 · BLS | 케플러/TESS 데이터에서 트랜짓 검출. BLS는 직접 구현 |
-| 지구 주변 | 오래된 로켓 몸체 391개에 공개된 처리 기준을 적용. 아래로 / 멀리 / 그냥 두기와 그 이유 |
+| 지구 주변 | 오래된 로켓 몸체 391개의 궤도를 3D로 표시하고, 공개된 처리 기준을 적용. 아래로 / 멀리 / 그냥 두기와 그 이유 |
 
 **찾기**
 
@@ -133,7 +133,7 @@ NASA の公開データを使って、系外惑星について学んだり、実
 **しくみ**：整合フィルタ → 5σ → ノイズを落とす 5 つのチェック（edge・coherence・flare・symmetry・baseline）。
 しきい値は、実際の光度曲線に疑似シグナルを入れて回収する実験で決めました。
 
-**学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS、地球周辺の古いロケット機体 391 個の処分方向。
+**学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS、地球周辺の古いロケット機体 391 個の軌道（3D）と処分方向。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
 テスト：pytest 252 / vitest 296（push ごとに CI で実行）
@@ -156,7 +156,7 @@ A web app for learning about exoplanets with NASA's public data, and for searchi
 **How it works**: matched filter → 5σ → five checks that reject instrument noise (edge, coherence, flare, symmetry, baseline).
 Thresholds were set with injection–recovery tests on real light curves.
 
-**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and where 391 old rocket bodies around Earth should be disposed of.
+**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, with where each should be disposed of.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
 Tests: pytest 252 / vitest 296, run in CI on every push.
