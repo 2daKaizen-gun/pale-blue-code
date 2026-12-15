@@ -33,8 +33,16 @@ const firstMoved = rows.find((r) => r.disposal.direction !== 'leave') ?? rows[0]
 export default function DebrisPage() {
   const [filter, setFilter] = useState<DirectionFilter>('all')
   const [selectedId, setSelectedId] = useState<number>(firstMoved.id)
+  const [follow, setFollow] = useState(false)
   const shown = useMemo(() => filterRows(rows, filter), [filter])
   const selected = rows.find((r) => r.id === selectedId) ?? rows[0]
+
+  // Picked by name, the object may be behind the Earth, so the 3D view goes and finds it. Picked by
+  // its dot, it is already in sight and the view stays as it is.
+  function selectFromList(id: number) {
+    setSelectedId(id)
+    setFollow(true)
+  }
 
   // A filter that hides the selected object moves the selection to the first one it shows.
   function changeFilter(f: DirectionFilter) {
@@ -76,6 +84,8 @@ export default function DebrisPage() {
         epoch={snapshot.epoch}
         selected={selected}
         onSelect={setSelectedId}
+        follow={follow}
+        onFollow={setFollow}
       />
 
       {/* Side by side from md up; on a phone the card follows the (height-capped) list. */}
@@ -87,7 +97,7 @@ export default function DebrisPage() {
           filter={filter}
           onFilter={changeFilter}
           selectedId={selectedId}
-          onSelect={setSelectedId}
+          onSelect={selectFromList}
         />
         <div className="md:sticky md:top-8 md:mt-11">
           <DebrisDetail row={selected} />

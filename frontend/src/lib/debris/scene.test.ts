@@ -1,8 +1,18 @@
 import { describe, it, expect } from 'vitest'
 import data from '../../data/debris.json'
 import { EARTH_KM } from './disposal'
-import { orbitPosition } from './orbit'
-import { advance, earthAngle, initialSpeed, isBehindEarth, pickNearest, SPEEDS, toScene } from './scene'
+import { orbitPosition, type Vec3 } from './orbit'
+import {
+  advance,
+  canFollow,
+  earthAngle,
+  followCamera,
+  initialSpeed,
+  isBehindEarth,
+  pickNearest,
+  SPEEDS,
+  toScene,
+} from './scene'
 
 const DEG = 180 / Math.PI
 
@@ -62,6 +72,42 @@ describe('isBehindEarth', () => {
     expect(isBehindEarth(camera, [0, 0, 1.2])).toBe(false)
     expect(isBehindEarth(camera, [1.2, 0, 0])).toBe(false)
     expect(isBehindEarth(camera, [1.25, 0, -0.1])).toBe(false)
+  })
+})
+
+describe('followCamera', () => {
+  const start: Vec3 = [2.6, 1.6, 2.6]
+  const angle = (a: Vec3, b: Vec3) =>
+    Math.acos(Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b))))
+
+  it('brings an object out from behind the Earth, at the same distance', () => {
+    const behind: Vec3 = [-0.8, -0.4, -0.8]
+    expect(isBehindEarth(start, behind)).toBe(true)
+    let camera = start
+    for (let t = 0; t < 3; t += 1 / 60) camera = followCamera(camera, behind, 1 / 60)
+    expect(isBehindEarth(camera, behind)).toBe(false)
+    expect(Math.hypot(...camera)).toBeCloseTo(Math.hypot(...start), 9)
+  })
+
+  it('goes straight there for anyone who asked for less motion', () => {
+    expect(angle(followCamera(start, [-0.8, -0.4, -0.8], Infinity), [-0.8, -0.4, -0.8])).toBeCloseTo(0, 6)
+  })
+
+  it('keeps real objects in sight over the poles, without whipping round', () => {
+    for (const speed of SPEEDS.filter((s) => s > 0 && canFollow(s))) {
+      for (const d of data.items.filter((_, i) => i % 20 === 0)) {
+        let camera = start
+        for (let t = 0; t < 45; t += 1 / 30) {
+          const p = toScene(orbitPosition(d, t * speed))
+          const next = followCamera(camera, p, 1 / 30)
+          if (t > 3) {
+            expect(isBehindEarth(next, p)).toBe(false)
+            expect(angle(camera, next) * DEG * 30).toBeLessThan(75) // degrees per second
+          }
+          camera = next
+        }
+      }
+    }
   })
 })
 
