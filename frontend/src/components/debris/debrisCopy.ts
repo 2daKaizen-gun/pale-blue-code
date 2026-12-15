@@ -147,3 +147,18 @@ export function limits(snapshot: Pick<DebrisSnapshot, 'skippedElongated'>): stri
     `궤도가 길쭉한 ${snapshot.skippedElongated}개는 이 규칙이 맞지 않아 뺐습니다.`,
   ]
 }
+
+/** Arrow keys in the list: where the selection moves, clamped to the list. -1 when the list is empty. */
+export function moveIndex(current: number, key: string, length: number): number | null {
+  if (length === 0) return -1
+  const step: Record<string, number> = {
+    ArrowDown: 1,
+    ArrowUp: -1,
+    PageDown: 10,
+    PageUp: -10,
+    Home: -Infinity,
+    End: Infinity,
+  }
+  if (!(key in step)) return null
+  return Math.min(length - 1, Math.max(0, current + step[key]))
+}

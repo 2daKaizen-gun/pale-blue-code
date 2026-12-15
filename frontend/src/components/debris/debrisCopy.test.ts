@@ -12,6 +12,7 @@ import {
   fuelText,
   headline,
   limits,
+  moveIndex,
   reasonFor,
   speedBars,
   withDisposal,
@@ -106,5 +107,20 @@ describe('what the page must say', () => {
 
   it('never says the debris burns up', () => {
     expect(all).not.toMatch(/타서|태우|불타|소각/)
+  })
+})
+
+describe('moveIndex', () => {
+  it('moves one, ten, or to either end, and stops at the edges', () => {
+    expect(moveIndex(0, 'ArrowDown', 5)).toBe(1)
+    expect(moveIndex(0, 'ArrowUp', 5)).toBe(0)
+    expect(moveIndex(2, 'PageDown', 5)).toBe(4)
+    expect(moveIndex(3, 'Home', 5)).toBe(0)
+    expect(moveIndex(0, 'End', 5)).toBe(4)
+  })
+
+  it('ignores other keys, and has nowhere to go in an empty list', () => {
+    expect(moveIndex(1, 'a', 5)).toBeNull()
+    expect(moveIndex(0, 'ArrowDown', 0)).toBe(-1)
   })
 })

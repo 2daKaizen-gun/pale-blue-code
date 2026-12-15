@@ -1,14 +1,18 @@
+import { useState } from 'react'
 import data from '../data/debris.json'
+import DebrisList from '../components/debris/DebrisList'
 import {
   countByDirection,
   DIRECTION_LABEL,
   DIRECTION_ORDER,
   DIRECTION_SUMMARY,
   epochText,
+  filterRows,
   headline,
   limits,
   withDisposal,
   type DebrisSnapshot,
+  type DirectionFilter,
 } from '../components/debris/debrisCopy'
 
 /**
@@ -23,6 +27,17 @@ const rows = withDisposal(snapshot.items)
 const counts = countByDirection(rows)
 
 export default function DebrisPage() {
+  const [filter, setFilter] = useState<DirectionFilter>('all')
+  const [selectedId, setSelectedId] = useState<number>(rows[0].id)
+  const shown = filterRows(rows, filter)
+
+  // A filter that hides the selected object moves the selection to the first one it shows.
+  function changeFilter(f: DirectionFilter) {
+    setFilter(f)
+    const next = filterRows(rows, f)
+    if (!next.some((r) => r.id === selectedId) && next.length > 0) setSelectedId(next[0].id)
+  }
+
   return (
     <div className="flex max-w-4xl flex-col gap-10 break-keep">
       <header>
@@ -49,6 +64,16 @@ export default function DebrisPage() {
           ))}
         </ul>
       </section>
+
+      <DebrisList
+        rows={shown}
+        counts={counts}
+        total={rows.length}
+        filter={filter}
+        onFilter={changeFilter}
+        selectedId={selectedId}
+        onSelect={setSelectedId}
+      />
 
       <footer className="border-t border-cosmos-border pt-6 text-sm leading-relaxed text-cosmos-muted">
         <p className="mb-3">
