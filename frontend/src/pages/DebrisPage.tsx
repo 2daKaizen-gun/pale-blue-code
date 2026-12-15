@@ -70,7 +70,13 @@ export default function DebrisPage() {
         </ul>
       </section>
 
-      <DebrisView rows={shown} total={rows.length} epoch={snapshot.epoch} />
+      <DebrisView
+        rows={shown}
+        total={rows.length}
+        epoch={snapshot.epoch}
+        selected={selected}
+        onSelect={setSelectedId}
+      />
 
       {/* Side by side from md up; on a phone the card follows the (height-capped) list. */}
       <div className="grid items-start gap-6 md:grid-cols-2">

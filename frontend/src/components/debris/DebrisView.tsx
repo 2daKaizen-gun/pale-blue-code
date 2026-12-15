@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { webglAvailable } from '../../lib/webgl'
-import type { DebrisRow } from './debrisCopy'
+import { altitudeText, debrisName, DIRECTION_LABEL, type DebrisRow } from './debrisCopy'
 import SceneBoundary from './SceneBoundary'
 
 const DebrisScene = lazy(() => import('./DebrisScene'))
@@ -9,13 +9,15 @@ interface Props {
   rows: DebrisRow[]
   total: number
   epoch: string
+  selected: DebrisRow
+  onSelect: (id: number) => void
 }
 
 /**
  * The frame around the 3D view (13-4). It decides whether there is one: without WebGL, or if
  * anything in it fails, nothing is shown and the list below is the whole page, as before.
  */
-export default function DebrisView({ rows, total, epoch }: Props) {
+export default function DebrisView({ rows, total, epoch, selected, onSelect }: Props) {
   const [available, setAvailable] = useState(() => webglAvailable())
   if (!available) return null
 
@@ -35,11 +37,21 @@ export default function DebrisView({ rows, total, epoch }: Props) {
               rows={rows}
               capacity={total}
               epoch={epoch}
+              selected={selected}
+              onSelect={onSelect}
               speed={60}
               onLost={() => setAvailable(false)}
             />
           </Suspense>
         </div>
+        {/* The card may be off screen below, so the picked object is named here too. */}
+        <p className="mt-3 text-sm text-cosmos-text">
+          고른 것: {debrisName(selected)}{' '}
+          <span className="font-mono text-cosmos-muted">
+            #{selected.id} {altitudeText(selected)}
+          </span>{' '}
+          · {DIRECTION_LABEL[selected.disposal.direction]}
+        </p>
       </section>
     </SceneBoundary>
   )
