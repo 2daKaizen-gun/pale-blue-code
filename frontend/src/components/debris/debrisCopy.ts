@@ -54,6 +54,13 @@ export const DIRECTION_LABEL: Record<Direction, string> = {
   leave: '그냥 두기',
 }
 
+/** For the 3D view (13-4). Always next to the word and the count, never on its own. */
+export const DIRECTION_COLOR: Record<Direction, string> = {
+  down: '#fbbf24',
+  far: '#a78bfa',
+  leave: '#f8fafc',
+}
+
 const km = (n: number) => Math.round(n).toLocaleString('en-US')
 const ms = (n: number) => `${Math.round(n).toLocaleString('en-US')} m/s`
 

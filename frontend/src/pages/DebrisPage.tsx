@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import data from '../data/debris.json'
 import DebrisDetail from '../components/debris/DebrisDetail'
 import DebrisList from '../components/debris/DebrisList'
+import DebrisView from '../components/debris/DebrisView'
 import {
   countByDirection,
   DIRECTION_LABEL,
@@ -19,8 +20,8 @@ import {
 /**
  * /debris — what is floating around the pale blue dot, and where should it go? (Phase 13)
  *
- * Reads only the committed snapshot: no server, no WebGL. The 3D view (13-4) is added on top of
- * this page, which stays complete without it.
+ * Reads only the committed snapshot, no server. The 3D view (13-4) is an addition: without WebGL it
+ * is left out and the list is the whole page.
  */
 
 const snapshot = data as DebrisSnapshot
@@ -32,7 +33,7 @@ const firstMoved = rows.find((r) => r.disposal.direction !== 'leave') ?? rows[0]
 export default function DebrisPage() {
   const [filter, setFilter] = useState<DirectionFilter>('all')
   const [selectedId, setSelectedId] = useState<number>(firstMoved.id)
-  const shown = filterRows(rows, filter)
+  const shown = useMemo(() => filterRows(rows, filter), [filter])
   const selected = rows.find((r) => r.id === selectedId) ?? rows[0]
 
   // A filter that hides the selected object moves the selection to the first one it shows.
@@ -68,6 +69,8 @@ export default function DebrisPage() {
           ))}
         </ul>
       </section>
+
+      <DebrisView rows={shown} total={rows.length} epoch={snapshot.epoch} />
 
       {/* Side by side from md up; on a phone the card follows the (height-capped) list. */}
       <div className="grid items-start gap-6 md:grid-cols-2">
