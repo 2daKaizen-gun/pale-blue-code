@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import data from '../../data/debris.json'
+import { SPEEDS } from '../../lib/debris/scene'
 import {
   altitudeText,
   borderNote,
@@ -15,6 +16,8 @@ import {
   moveIndex,
   reasonFor,
   speedBars,
+  speedLabel,
+  viewNotes,
   withDisposal,
   type DebrisItem,
   type DebrisSnapshot,
@@ -107,6 +110,19 @@ describe('what the page must say', () => {
 
   it('never says the debris burns up', () => {
     expect(all).not.toMatch(/타서|태우|불타|소각/)
+  })
+})
+
+describe('the 3D view in words', () => {
+  it('says the dots are not to scale and the positions are not live', () => {
+    const text = viewNotes(snapshot.epoch).join('\n')
+    for (const must of ['지구와 같은 비율', '실제 크기와 다릅니다', '2026년 12월 13일', '지금 위치가 아닙니다']) {
+      expect(text).toContain(must)
+    }
+  })
+
+  it('names every speed', () => {
+    expect(SPEEDS.map(speedLabel)).toEqual(['멈춤', '1초에 1분', '1초에 5분', '1초에 20분'])
   })
 })
 

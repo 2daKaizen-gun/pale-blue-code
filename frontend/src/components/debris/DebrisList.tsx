@@ -1,4 +1,4 @@
-import { useRef, type KeyboardEvent } from 'react'
+import { useEffect, useRef, type KeyboardEvent } from 'react'
 import {
   altitudeText,
   debrisName,
@@ -27,11 +27,24 @@ interface Props {
  */
 export default function DebrisList({ rows, counts, total, filter, onFilter, selectedId, onSelect }: Props) {
   const items = useRef<(HTMLLIElement | null)[]>([])
+  const listRef = useRef<HTMLUListElement>(null)
   const selectedIndex = rows.findIndex((r) => r.id === selectedId)
   const filters: { key: DirectionFilter; label: string; count: number }[] = [
     { key: 'all', label: '전체', count: total },
     ...DIRECTION_ORDER.map((d) => ({ key: d, label: DIRECTION_LABEL[d], count: counts[d] })),
   ]
+
+  // An object picked in the 3D view may be far down the list. Only the list scrolls, never the page.
+  useEffect(() => {
+    const list = listRef.current
+    const item = items.current[selectedIndex]
+    if (!list || !item) return
+    const top = item.offsetTop
+    const bottom = top + item.offsetHeight
+    if (top < list.scrollTop || bottom > list.scrollTop + list.clientHeight) {
+      list.scrollTop = top - (list.clientHeight - item.offsetHeight) / 2
+    }
+  }, [selectedIndex, rows])
 
   function onKeyDown(e: KeyboardEvent<HTMLUListElement>) {
     const next = moveIndex(Math.max(0, selectedIndex), e.key, rows.length)
@@ -65,10 +78,11 @@ export default function DebrisList({ rows, counts, total, filter, onFilter, sele
         낮은 궤도부터 차례로 놓았습니다. 고른 뒤 ↑↓ 키로 옮겨 다닐 수 있습니다.
       </p>
       <ul
+        ref={listRef}
         role="listbox"
         aria-label="로켓 몸체 목록"
         onKeyDown={onKeyDown}
-        className="max-h-[26rem] overflow-y-auto rounded-lg border border-cosmos-border bg-cosmos-surface"
+        className="relative max-h-[26rem] overflow-y-auto rounded-lg border border-cosmos-border bg-cosmos-surface"
       >
         {rows.map((r, i) => {
           const selected = r.id === selectedId

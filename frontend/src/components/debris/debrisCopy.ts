@@ -10,6 +10,7 @@ import {
   type Disposal,
   type RocketKind,
 } from '../../lib/debris/disposal'
+import type { Speed } from '../../lib/debris/scene'
 
 /**
  * Words and numbers for the /debris page (13-3), kept apart from React so they can be tested.
@@ -52,6 +53,13 @@ export const DIRECTION_LABEL: Record<Direction, string> = {
   down: '아래로',
   far: '멀리',
   leave: '그냥 두기',
+}
+
+/** For the 3D view (13-4). Always next to the word and the count, never on its own. */
+export const DIRECTION_COLOR: Record<Direction, string> = {
+  down: '#fbbf24',
+  far: '#a78bfa',
+  leave: '#f8fafc',
 }
 
 const km = (n: number) => Math.round(n).toLocaleString('en-US')
@@ -134,6 +142,18 @@ export function speedBars(d: Pick<Disposal, 'downMs' | 'farMs'>): { down: number
 export function epochText(epoch: string): string {
   const d = new Date(epoch)
   return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 기준`
+}
+
+export function speedLabel(speed: Speed): string {
+  return speed === 0 ? '멈춤' : `1초에 ${speed / 60}분`
+}
+
+/** Under the 3D view: what is true to scale in it, and what is not. */
+export function viewNotes(epoch: string): string[] {
+  return [
+    '고도는 지구와 같은 비율로 그렸습니다. 점은 잘 보이게 키워서 실제 크기와 다릅니다.',
+    `${epochText(epoch)} 궤도로 계산한 모습이며, 지금 위치가 아닙니다.`,
+  ]
 }
 
 /** Shown on the page at all times, not hidden behind a click. */

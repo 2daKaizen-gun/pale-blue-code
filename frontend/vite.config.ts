@@ -17,11 +17,6 @@ import react from '@vitejs/plugin-react'
 //     - three/r3f/drei are shared across R3F routes (solar / gravity /
 //       blackhole…), so once cached the second route reuses it — no re-download.
 //
-//   Function form (not the object map): on this Vite/Rollup version the
-//   object literal trips TS2769 (output gets inferred as the array overload,
-//   where manualChunks must be a function). The function is also more robust —
-//   we decide explicitly which package lands in which chunk by module path.
-//
 //   measurement-first (2-7): added only after the report showed TBT/bundle as
 //   the bottleneck — not on spec. Re-measure after this; if 85+ we stop here.
 export default defineConfig({
@@ -37,18 +32,23 @@ export default defineConfig({
         return deps
       },
     },
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            // @react-three must be checked before 'three' — it contains the
-            // substring 'three', so the wrong order pulled R3F (+ React as its
-            // peer dep) into vendor-three, causing the main bundle to statically
-            // import vendor-three on every page.
-            if (id.includes('@react-three')) return 'vendor-r3f'
-            if (id.includes('/three/') || id.includes('\\three\\')) return 'vendor-three'
-            if (id.includes('/d3') || id.includes('/d3-')) return 'vendor-d3'
-          }
+        // Groups with an order, instead of manualChunks (13-4). A chunk also takes in what its
+        // modules depend on, so vendor-r3f used to swallow React, and every page, the landing page
+        // included, downloaded all of three.js just to get React. The group with the highest
+        // priority picks first, so React is out of reach before the 3D code is collected.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+              priority: 30,
+            },
+            { name: 'vendor-three', test: /[\\/]node_modules[\\/]three[\\/]/, priority: 20 },
+            { name: 'vendor-r3f', test: /[\\/]node_modules[\\/]@react-three[\\/]/, priority: 10 },
+            { name: 'vendor-d3', test: /[\\/]node_modules[\\/]d3/, priority: 10 },
+          ],
         },
       },
     },

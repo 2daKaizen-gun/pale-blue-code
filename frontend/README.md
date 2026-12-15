@@ -36,7 +36,8 @@ npm run build        # tsc -b + vite build (CI builds on Windows on purpose)
 | `src/components/layout/` | app shell, two-tier nav (배우기 · 사냥하기), backend status banner |
 | `src/lib/api/` | backend clients; `apiConfig.ts` reports an error if a production build points at localhost |
 | `src/lib/physics/` | N-body integrators (RK4, energy) |
-| `src/lib/debris/` | where each rocket body goes, and orbital elements to positions |
+| `src/lib/debris/` | where each rocket body goes, orbital elements to positions, and the maths of the 3D view |
+| `src/components/debris/` | the debris page; `DebrisView` loads the 3D scene only there, and leaves it out without WebGL |
 | `src/data/` | static data; `survey.json` and `debris.json` are written by `scripts/` |
 | `src/shaders/` | GLSL for the black-hole lensing |
 | `src/store/` | Zustand stores |

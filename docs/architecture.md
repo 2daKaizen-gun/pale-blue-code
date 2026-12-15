@@ -93,7 +93,7 @@ pale-blue-code/
 │       ├── data/                    정적 자료(행성, 프리셋). survey.json(조사 결과)과 debris.json(로켓 잔해)은 스크립트가 만든다
 │       ├── lib/
 │       │   ├── physics/             N-body 적분기
-│       │   ├── debris/              로켓 잔해의 처리 방향과 궤도 계산
+│       │   ├── debris/              로켓 잔해의 처리 방향, 궤도 계산, 3D 화면용 좌표 변환
 │       │   └── api/                 백엔드 클라이언트
 │       └── styles/                  디자인 토큰
 │
