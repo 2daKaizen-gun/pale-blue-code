@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import data from '../data/debris.json'
+import DebrisDetail from '../components/debris/DebrisDetail'
 import DebrisList from '../components/debris/DebrisList'
 import {
   countByDirection,
@@ -25,11 +26,14 @@ import {
 const snapshot = data as DebrisSnapshot
 const rows = withDisposal(snapshot.items)
 const counts = countByDirection(rows)
+// Open on an object that needs moving, so the first card shows the comparison, not "leave it".
+const firstMoved = rows.find((r) => r.disposal.direction !== 'leave') ?? rows[0]
 
 export default function DebrisPage() {
   const [filter, setFilter] = useState<DirectionFilter>('all')
-  const [selectedId, setSelectedId] = useState<number>(rows[0].id)
+  const [selectedId, setSelectedId] = useState<number>(firstMoved.id)
   const shown = filterRows(rows, filter)
+  const selected = rows.find((r) => r.id === selectedId) ?? rows[0]
 
   // A filter that hides the selected object moves the selection to the first one it shows.
   function changeFilter(f: DirectionFilter) {
@@ -65,15 +69,21 @@ export default function DebrisPage() {
         </ul>
       </section>
 
-      <DebrisList
-        rows={shown}
-        counts={counts}
-        total={rows.length}
-        filter={filter}
-        onFilter={changeFilter}
-        selectedId={selectedId}
-        onSelect={setSelectedId}
-      />
+      {/* Side by side from md up; on a phone the card follows the (height-capped) list. */}
+      <div className="grid items-start gap-6 md:grid-cols-2">
+        <DebrisList
+          rows={shown}
+          counts={counts}
+          total={rows.length}
+          filter={filter}
+          onFilter={changeFilter}
+          selectedId={selectedId}
+          onSelect={setSelectedId}
+        />
+        <div className="md:sticky md:top-8 md:mt-11">
+          <DebrisDetail row={selected} />
+        </div>
+      </div>
 
       <footer className="border-t border-cosmos-border pt-6 text-sm leading-relaxed text-cosmos-muted">
         <p className="mb-3">
