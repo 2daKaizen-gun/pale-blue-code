@@ -1,29 +1,28 @@
-# 유지 모드 — v1.0 이후
+# 유지 모드 (v1.0 이후)
 
-> 2026-09-27, v1.0. 프로젝트는 "진술된 결과 + 계속 도는 도구"로 끝났다
-> ([`report/final-report.md`](./report/final-report.md)). 이 문서는 그 도구를 계속 돌리는 법이다.
-> 발견은 결승선이 아니라 열린 문이다.
+> 2026-09-27, v1.0. 결과는 [`report/final-report.md`](./report/final-report.md)에 정리했고, 탐색 도구는 그 뒤에도
+> 계속 돌아간다. 이 문서는 그 도구를 운영하는 방법이다.
 
 ---
 
-## 1. 저절로 도는 것
+## 1. 자동으로 돌아가는 것
 
 | 무엇 | 언제 | 어디 |
 |---|---|---|
-| 개척지 풀 갱신 — 최신 TESS 섹터의 TOI 미기록 작은 왜성 100개 | 매월 1·15일 06:00 UTC (MAST 끊김 시 3회 재시도) | `.github/workflows/frontier-refresh.yml` → `backend/data/frontier_seeds_tess.json` |
-| CI — pytest · eslint · vitest · 프로덕션 빌드 | push·PR마다 | `.github/workflows/ci.yml` |
+| 프론티어 풀(탐색할 별 목록) 갱신: 최신 TESS 섹터에서 TOI에 없는 작은 왜성 100개 | 매월 1일과 15일 06:00 UTC (MAST 연결이 끊기면 3번까지 다시 시도) | `.github/workflows/frontier-refresh.yml` → `backend/data/frontier_seeds_tess.json` |
+| CI: pytest, eslint, vitest, 프로덕션 빌드 | push와 PR마다 | `.github/workflows/ci.yml` |
 
-갱신 Action은 풀 *내용*이 바뀔 때만 커밋한다(타임스탬프만 바뀌면 버림). 새 섹터가 떴는지는
-`git log -- backend/data/frontier_seeds_tess.json`로 본다.
+갱신 Action은 목록 내용이 바뀔 때만 커밋한다. 시각만 바뀌었으면 커밋하지 않는다. 새 섹터가 나왔는지는
+`git log -- backend/data/frontier_seeds_tess.json`로 확인한다.
 
-> ⚠️ Action이 `main`에 커밋하면 Railway가 GitHub 자동배포에 연결돼 있는 경우 백엔드가 다시
-> 켜진다. 연결을 끊어두지 않았다면 대시보드에서 확인 ([`deploy.md`](./deploy.md)).
+> 주의: Railway가 GitHub 자동 배포에 연결돼 있으면, Action이 `main`에 커밋할 때 백엔드가 다시 켜진다.
+> 연결을 끊지 않았다면 Railway 대시보드에서 확인한다([`deploy.md`](./deploy.md)).
 
 ---
 
-## 2. 새 섹터를 사냥하는 법
+## 2. 새 섹터 사냥하기
 
-광도곡선 캐시(`backend/cache`)가 있는 체크아웃에서, `backend/` 기준으로.
+광도곡선 캐시(`backend/cache`)가 있는 작업 폴더에서, `backend/` 안에서 실행한다.
 
 ```bash
 # 0) 추적 파일은 다음 갱신 때 굴러간다 — 먼저 섹터 파일로 고정
@@ -45,10 +44,10 @@ python ../scripts/export_survey.py      # 섹터를 더하려면 --pool 로 전�
 ```
 
 - `export_survey.py`가 쓴 `frontend/src/data/survey.json`은 커밋한다. 숫자가 최종 보고서와 달라지면
-  `surveyCopy.test.ts`가 일부러 실패한다 — 테스트 숫자만 고치지 말고, 보고서나 화면 문구도 같이 맞춘다.
-- fetch 실패(MAST 끊김)는 **판정이 아니다** — `not fetched`로 남고 다음 실행이 다시 시도한다.
-- 검색 한 별에 수십 초~2분. 긴 검색·재검색은 중간에 죽이지 말 것(진행 중인 별이 처음부터 다시 돈다).
-- 숫자는 손으로 세지 않는다 — 전부 캐시에서 스크립트로 (`tally_hunt.py`가 생긴 이유, sub-11-16).
+  `surveyCopy.test.ts`가 일부러 실패한다. 테스트의 숫자만 고치지 말고 보고서와 화면 문구도 같이 맞춘다.
+- 내려받기에 실패한 별(MAST 연결 끊김)은 판정을 받은 게 아니다. `not fetched`로 남고, 다음 실행 때 다시 받는다.
+- 별 하나를 검색하는 데 수십 초에서 2분이 걸린다. 긴 검색은 중간에 멈추지 않는다. 멈추면 검색하던 별을 처음부터 다시 한다.
+- 숫자는 손으로 세지 않는다. 캐시를 읽는 스크립트로 집계한다. 손으로 세다 틀린 적이 있어서 `tally_hunt.py`를 만들었다(sub-11-16).
 - 옛 섹터도 같은 방법으로 사냥할 수 있다 (sub-11-21):
   `python ../scripts/build_frontier_seeds_tess.py --sectors 101 --n 100 --out data/pool_s0101.json`
 
@@ -56,18 +55,20 @@ python ../scripts/export_survey.py      # 섹터를 더하려면 --pool 로 전�
 
 ## 3. 후보가 나오면
 
-`tally_hunt.py`가 `candidates: 1`을 말하는 날의 순서. 서두르지 않는다 — 첫 후보는 인공물이었다
-(TIC 326691903, sub-11-18).
+`tally_hunt.py`가 `candidates: 1`을 출력하면 아래 순서로 확인한다. 서두를 필요는 없다. 처음 나온 후보도
+관측 장비 때문에 생긴 신호였다(TIC 326691903, sub-11-18).
 
-1. **raw 곡선을 사람 눈으로 읽는다.** 사냥 화면에서 그 별을 펼쳐 "광도곡선 보기"
-   (`/api/monotransit/{name}/curve`). 구간 경계, 램프, 플레어, 한 점짜리 딥인지 본다.
-2. **다섯 판별자가 왜 통과시켰는지 값을 본다** — 그 별의 `backend/cache/mono_tic-<TIC>.json`에서
-   이벤트의 `checks`(판별자별 `value`와 `passed`). 기각된 이벤트 목록은 `tally_hunt.py --rejected`.
-   인공물이면: 무엇이 놓쳤는지 측정하고, 새 관문이 필요하면 임계를 **실측으로** 정한다.
-3. 여전히 서 있으면: `earth_size_dossier.py`로 크기·감도·섹터·기저선을 정리하고, 단일 트랜짓이
-   주는 **주기 하한·최대 평형온도·다음 통과 가장 이른 날짜** (사냥 화면의 브리핑)를 붙인다.
-4. **ExoFOP-TESS / TFOP** 커뮤니티 후속 관측 경로로 넘긴다. 우리는 광도곡선만으로 확정할 수 없다.
-   이름은 "후보"이지 "행성"이 아니다.
+1. **가공 전 광도곡선을 직접 본다.** 사냥 화면에서 그 별을 펼치고 "광도곡선 보기"를 누른다
+   (`/api/monotransit/{name}/curve`). 밝기가 줄어든 곳이 관측 구간의 경계인지, 램프나 플레어인지,
+   점 하나만 떨어진 것인지 확인한다.
+2. **다섯 가지 검사를 어떻게 통과했는지 값을 본다.** 그 별의 `backend/cache/mono_tic-<TIC>.json`에서
+   이벤트의 `checks`(검사별 `value`와 `passed`)를 확인한다. 걸러진 이벤트 목록은 `tally_hunt.py --rejected`로 본다.
+   관측 장비 때문에 생긴 신호라면 어느 검사가 놓쳤는지 측정한다. 검사를 새로 만들어야 하면 기준값은 측정해서 정한다.
+3. 그래도 후보로 남으면 `earth_size_dossier.py`로 크기, 감도, 섹터, 관측 기간을 정리한다. 한 번의 통과로
+   알 수 있는 값(가능한 가장 짧은 주기, 가장 높은 평형온도, 다음 통과가 가장 빨리 올 날짜)도 함께 적는다.
+   사냥 화면의 브리핑에 같은 값이 나온다.
+4. **ExoFOP-TESS / TFOP**에 넘겨 추가 관측을 받는다. 광도곡선만으로는 행성으로 확정할 수 없으니,
+   이 단계에서는 "행성"이 아니라 "후보"라고 부른다.
 
 ---
 
@@ -78,9 +79,9 @@ cd backend  && python -m uvicorn main:app --reload --port 8000
 cd frontend && npm run dev          # http://localhost:5173 (자동으로 localhost:8000을 부름)
 ```
 
-공개 사이트(Vercel)는 백엔드 없이 뜨고, 배너로 그 사실을 알린다. 조사 결과(`/hunt/results`)와
-지구 주변(`/debris`)은 커밋된 JSON만 읽어서 백엔드 없이도 다 보인다. 데모 때만 Railway를 켠다 —
-비용과 절차는 [`deploy.md`](./deploy.md).
+공개 사이트(Vercel)는 백엔드 없이도 열리고, 화면 위쪽 알림으로 서버가 꺼져 있다고 알려 준다. 조사 결과(`/hunt/results`)와
+지구 주변(`/debris`)은 커밋된 JSON만 읽어서 백엔드 없이도 다 보인다. 데모 때만 Railway를 켠다.
+비용과 절차는 [`deploy.md`](./deploy.md)에 있다.
 
 ## 5. 로켓 잔해 자료 갱신
 
@@ -102,5 +103,5 @@ cd backend  && python -m pytest -q
 cd frontend && npm run lint && npm run build && npx vitest run
 ```
 
-의존성 lock을 다시 만들 땐 CI와 같은 npm으로: `npx npm@11.19.0 install --package-lock-only`
-(이전 npm이 선택 의존성을 빠뜨려 `npm ci`가 깨진 적이 있다).
+의존성 잠금 파일(`package-lock.json`)을 다시 만들 때는 CI와 같은 버전의 npm을 쓴다: `npx npm@11.19.0 install --package-lock-only`
+(예전 npm이 선택 의존성을 빠뜨려서 `npm ci`가 실패한 적이 있다).
