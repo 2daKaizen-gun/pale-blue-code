@@ -136,7 +136,7 @@ NASA の公開データを使って、系外惑星について学んだり、実
 **学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS、地球周辺の古いロケット機体 391 個の軌道（3D）と処分方向。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-テスト：pytest 252 / vitest 296（push ごとに CI で実行）
+テスト：pytest 252 / vitest 313（push ごとに CI で実行）
 
 公開サイトはフロントエンドのみです。NASA データを使う画面は、ローカルでバックエンドを起動すると動きます。
 最終報告書は韓国語です：[`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -159,7 +159,7 @@ Thresholds were set with injection–recovery tests on real light curves.
 **Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, with where each should be disposed of.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-Tests: pytest 252 / vitest 296, run in CI on every push.
+Tests: pytest 252 / vitest 313, run in CI on every push.
 
 The public site is frontend-only; the NASA-data pages need the backend running locally.
 The final report is in Korean (with an English abstract): [`docs/report/final-report.md`](./docs/report/final-report.md)
