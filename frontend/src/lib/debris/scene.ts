@@ -32,6 +32,11 @@ export function earthAngle(epochMs: number, secondsAfterEpoch = 0): number {
 export const SPEEDS = [0, 60, 300, 1200] as const
 export type Speed = (typeof SPEEDS)[number]
 
+/** Someone who asked their device for less motion starts with the picture standing still. */
+export function initialSpeed(reducedMotion: boolean): Speed {
+  return reducedMotion ? 0 : 60
+}
+
 /** Longest step one frame may take (s of watching), so a tab left in the background does not jump. */
 const MAX_FRAME_SEC = 0.1
 

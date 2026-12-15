@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import data from '../../data/debris.json'
 import { EARTH_KM } from './disposal'
 import { orbitPosition } from './orbit'
-import { advance, earthAngle, isBehindEarth, pickNearest, SPEEDS, toScene } from './scene'
+import { advance, earthAngle, initialSpeed, isBehindEarth, pickNearest, SPEEDS, toScene } from './scene'
 
 const DEG = 180 / Math.PI
 
@@ -45,6 +45,13 @@ describe('advance', () => {
     expect(advance(500, 0.016, 0)).toBe(500)
     expect(advance(0, 0.05, 60)).toBeCloseTo(3)
     expect(advance(0, 3600, 60)).toBeCloseTo(6)
+  })
+})
+
+describe('initialSpeed', () => {
+  it('starts paused for anyone who asked for less motion', () => {
+    expect(initialSpeed(true)).toBe(0)
+    expect(initialSpeed(false)).toBeGreaterThan(0)
   })
 })
 

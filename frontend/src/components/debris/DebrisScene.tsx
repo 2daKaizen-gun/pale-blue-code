@@ -1,4 +1,13 @@
-import { Suspense, useEffect, useMemo, useRef, type MouseEvent, type PointerEvent } from 'react'
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  type ComponentRef,
+  type MouseEvent,
+  type PointerEvent,
+  type WheelEvent,
+} from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Line, OrbitControls, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
@@ -21,6 +30,7 @@ const CAMERA = { position: [2.6, 1.6, 2.6] as [number, number, number], fov: 40,
 const REACH_PX = { mouse: 10, touch: 24 }
 /** Moving further than this between press and release turns the view; it is not a click. */
 const DRAG_PX = 6
+const ZOOM_STEP = 1.3
 
 interface Props {
   rows: DebrisRow[]
@@ -92,6 +102,7 @@ export default function DebrisScene({
   const timeRef = useRef(0)
   const pickRef = useRef<Pick>(null)
   const pressRef = useRef({ x: 0, y: 0, touch: false })
+  const controlsRef = useRef<ComponentRef<typeof OrbitControls>>(null)
 
   function pickAt(e: MouseEvent<HTMLDivElement>, reachPx: number) {
     const box = e.currentTarget.getBoundingClientRect()
@@ -114,32 +125,73 @@ export default function DebrisScene({
     e.currentTarget.style.cursor = pickAt(e, REACH_PX.mouse) === null ? 'grab' : 'pointer'
   }
 
+  // The wheel scrolls the page, as everywhere else on it. With Ctrl (or a trackpad pinch) it zooms.
+  function onWheelCapture(e: WheelEvent<HTMLDivElement>) {
+    if (!e.ctrlKey) e.stopPropagation()
+  }
+
+  const zoomButton =
+    'h-9 w-9 rounded border border-cosmos-border bg-cosmos-surface text-lg leading-none text-cosmos-text transition-colors hover:border-cosmos-nebula'
+
   return (
-    <Canvas
-      dpr={DPR}
-      camera={CAMERA}
-      frameloop={speed === 0 ? 'demand' : 'always'}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onClick={onClick}
-    >
-      <ContextGuard onLost={onLost} />
-      <Clock timeRef={timeRef} speed={speed} />
-      <ambientLight intensity={0.6} />
-      <CameraLight />
-      <DebrisPoints
-        rows={rows}
-        capacity={capacity}
-        timeRef={timeRef}
-        selectedId={selected.id}
-        pickRef={pickRef}
-      />
-      <SelectedOrbit row={selected} />
-      {/* The texture suspends here, so the canvas itself is never unmounted while it loads. */}
-      <Suspense fallback={null}>
-        <Earth epochMs={Date.parse(epoch)} timeRef={timeRef} />
-      </Suspense>
-      <OrbitControls enablePan={false} enableDamping dampingFactor={0.08} minDistance={1.8} maxDistance={8} />
-    </Canvas>
+    <div className="relative h-full">
+      <Canvas
+        role="img"
+        aria-label={`지구와 그 주변을 도는 로켓 몸체 ${rows.length}개. 같은 내용이 아래 목록에 있습니다.`}
+        // A finger moving up or down scrolls the page; sideways it turns the globe.
+        className="!touch-pan-y [&_*]:!touch-pan-y"
+        onWheelCapture={onWheelCapture}
+        dpr={DPR}
+        camera={CAMERA}
+        frameloop={speed === 0 ? 'demand' : 'always'}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onClick={onClick}
+      >
+        <ContextGuard onLost={onLost} />
+        <Clock timeRef={timeRef} speed={speed} />
+        <ambientLight intensity={0.6} />
+        <CameraLight />
+        <DebrisPoints
+          rows={rows}
+          capacity={capacity}
+          timeRef={timeRef}
+          selectedId={selected.id}
+          pickRef={pickRef}
+        />
+        <SelectedOrbit row={selected} />
+        {/* The texture suspends here, so the canvas itself is never unmounted while it loads. */}
+        <Suspense fallback={null}>
+          <Earth epochMs={Date.parse(epoch)} timeRef={timeRef} />
+        </Suspense>
+        <OrbitControls
+          ref={controlsRef}
+          enablePan={false}
+          enableDamping
+          dampingFactor={0.08}
+          minDistance={1.8}
+          maxDistance={8}
+        />
+      </Canvas>
+      {/* In this library dollyOut brings the camera closer and dollyIn moves it away. */}
+      <div className="absolute bottom-3 right-3 flex flex-col gap-2">
+        <button
+          type="button"
+          aria-label="크게 보기"
+          className={zoomButton}
+          onClick={() => controlsRef.current?.dollyOut(ZOOM_STEP)}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          aria-label="작게 보기"
+          className={zoomButton}
+          onClick={() => controlsRef.current?.dollyIn(ZOOM_STEP)}
+        >
+          −
+        </button>
+      </div>
+    </div>
   )
 }
