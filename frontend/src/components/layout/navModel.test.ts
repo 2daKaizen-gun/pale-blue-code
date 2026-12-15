@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { learnPhases, huntItems, isFullScreenPath, sectionForPath } from './navModel'
+import { learnExtras, learnPhases, huntItems, isFullScreenPath, sectionForPath } from './navModel'
 
 describe('navModel — 2계층 네비 그룹 구성', () => {
   it('배우기(learnPhases)는 Home을 제외하고 여정 단계만 담는다', () => {
@@ -22,6 +22,14 @@ describe('navModel — 2계층 네비 그룹 구성', () => {
     expect(tos).toContain('/hunt/results')
     expect(tos).toContain('/hunt/frontier')
     expect(tos).toContain('/hunt/pool')
+  })
+})
+
+describe('navModel — learnExtras', () => {
+  it('지구 주변 화면은 배우기 섹션에 속하지만, 단계(PHASES)에는 없다', () => {
+    expect(sectionForPath('/debris')).toBe('learn')
+    expect(learnExtras.map((i) => i.to)).toEqual(['/debris'])
+    expect(learnPhases.some((p) => p.path === '/debris')).toBe(false)
   })
 })
 

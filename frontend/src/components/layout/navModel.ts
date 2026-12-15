@@ -3,7 +3,7 @@ import { PHASES, type Phase } from '../../constants/phases'
 /**
  * 2계층 네비게이션의 순수 로직 (렌더링과 분리해 node 환경에서 단위 테스트).
  *
- *   📖 배우기   = 선형 학습 여정 (Phase 2~8) — PHASES 에서 파생
+ *   📖 배우기   = 선형 학습 여정 (Phase 2~8) — PHASES 에서 파생, 그 아래 곁가지(learnExtras)
  *   🛰 사냥하기 = 조사 결과 + 진짜 하늘을 뒤지는 라이브 도구 (Frontier + 표적 풀) — 손으로 배치
  *
  * ⚠️ 사냥하기 항목은 PHASES 에서 파생하지 않는다: 진짜 solo 사냥(Skyward)은
@@ -24,6 +24,14 @@ export interface HuntItem {
 export const learnPhases: Phase[] = PHASES.filter(
   (p, i, arr) => arr.findIndex((x) => x.path === p.path) === i && p.path !== '/'
 )
+
+/**
+ * 배우기 아래의 곁가지. PHASES 에는 넣지 않는다: 2~8단계는 행성 찾기로 이어지는 한 줄기이고,
+ * 이 화면들은 그 길에서 벗어나 지구 주변을 보는 곳이다 (Phase 13).
+ */
+export const learnExtras: HuntItem[] = [
+  { to: '/debris', emoji: '🌍', label: '지구 주변', hint: '오래된 로켓 몸체는 어디로' },
+]
 
 export const huntItems: HuntItem[] = [
   // 맨 위: 백엔드가 꺼져 있어도 열리는 유일한 사냥 화면 (13-1)
@@ -46,5 +54,6 @@ export function isFullScreenPath(path: string): boolean {
 export function sectionForPath(path: string): NavSection {
   if (huntItems.some((i) => path === i.to || path.startsWith(`${i.to}/`))) return 'hunt'
   if (learnPhases.some((p) => p.path === path)) return 'learn'
+  if (learnExtras.some((i) => path === i.to)) return 'learn'
   return null
 }
