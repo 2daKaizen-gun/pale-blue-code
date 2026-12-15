@@ -78,8 +78,8 @@ cd backend  && python -m uvicorn main:app --reload --port 8000
 cd frontend && npm run dev          # http://localhost:5173 (자동으로 localhost:8000을 부름)
 ```
 
-공개 사이트(Vercel)는 백엔드 없이 뜨고, 배너로 그 사실을 알린다. 조사 결과(`/hunt/results`)는 백엔드
-없이도 다 보인다. 데모 때만 Railway를 켠다 —
+공개 사이트(Vercel)는 백엔드 없이 뜨고, 배너로 그 사실을 알린다. 조사 결과(`/hunt/results`)와
+지구 주변(`/debris`)은 커밋된 JSON만 읽어서 백엔드 없이도 다 보인다. 데모 때만 Railway를 켠다 —
 비용과 절차는 [`deploy.md`](./deploy.md).
 
 ## 5. 로켓 잔해 자료 갱신
@@ -88,10 +88,12 @@ cd frontend && npm run dev          # http://localhost:5173 (자동으로 localh
 python scripts/build_debris_snapshot.py     # → frontend/src/data/debris.json (커밋한다)
 ```
 
-- CelesTrak에서 한 번 받아 저장한다. 같은 자료를 연달아 받지 말 것 — 받아 둔 CSV가 있으면 `--csv`로 다시 돌린다.
+- CelesTrak에서 한 번 받아 저장한다. CelesTrak은 같은 자료를 자주 받지 말라고 하니 연달아 돌리지 말 것.
+  스크립트를 고치며 여러 번 돌릴 때는 CSV(`https://celestrak.org/NORAD/elements/gp.php?NAME=R/B&FORMAT=CSV`)를 한 번 받아 두고 `--csv 파일`로 돌린다.
 - 자주 갱신할 필요는 없다. 화면은 실시간 위치가 아니라 기준일의 궤도를 보여준다.
-- 궤도가 조금씩 바뀌어 방향별 개수가 달라질 수 있다. 그러면 `disposal.test.ts`가 실패하니, 달라진 이유를
-  확인하고 숫자를 고친다.
+- 궤도가 조금씩 바뀌어 방향별 개수가 달라질 수 있다. 그러면 `lib/debris/disposal.test.ts`와
+  `components/debris/debrisCopy.test.ts`가 실패하니, 달라진 이유를 확인하고 숫자를 고친다. 화면 문구는
+  개수를 자료에서 세므로 고칠 필요가 없다.
 
 ## 6. 검사
 

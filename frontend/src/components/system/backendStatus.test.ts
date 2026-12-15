@@ -49,7 +49,7 @@ describe('backendBanner', () => {
   })
 
   it('pages that never call the backend are not interrupted about it', () => {
-    for (const path of ['/solar', '/gravity', '/blackhole', '/hunt/results']) {
+    for (const path of ['/solar', '/gravity', '/blackhole', '/hunt/results', '/debris']) {
       expect(banner({ path, health: 'unreachable' })).toBeNull()
     }
     expect(banner({ path: '/exoplanet', health: 'unreachable' })).not.toBeNull()

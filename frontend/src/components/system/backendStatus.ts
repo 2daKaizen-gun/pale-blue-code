@@ -34,7 +34,7 @@ export interface BannerInput {
   health: HealthState | null
 }
 
-const SERVER_FREE_PATHS = ['/solar', '/gravity', '/blackhole', '/hunt/results']
+const SERVER_FREE_PATHS = ['/solar', '/gravity', '/blackhole', '/hunt/results', '/debris']
 
 /**
  * Decide the banner to show, or null for "everything's fine / still checking".
@@ -65,7 +65,7 @@ export function backendBanner({
       tone: 'info',
       title: '지금은 서버가 꺼져 있습니다',
       detail:
-        '운영비 때문에 평소에는 꺼 둡니다. 외계행성, 광도곡선, 사냥 화면은 쉬고 있고, 태양계와 중력, 블랙홀은 그대로 볼 수 있습니다.',
+        '운영비 때문에 평소에는 꺼 둡니다. 외계행성, 광도곡선, 사냥 화면은 쉬고 있고, 태양계와 중력, 블랙홀, 지구 주변은 그대로 볼 수 있습니다.',
       link: { to: '/hunt/results', label: '별 조사 결과 보기' },
     }
   }

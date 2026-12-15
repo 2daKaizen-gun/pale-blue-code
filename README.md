@@ -24,7 +24,7 @@ NASA 공개 데이터로 외계행성을 공부하고, 직접 찾아보는 웹 �
 어릴 때 꿈은 우주과학자였는데, 전공은 컴퓨터공학을 골랐습니다. 둘을 같이 해보고 싶어서 시작했습니다.
 이름은 칼 세이건의 *Pale Blue Dot*에서 따왔습니다.
 
-공개 사이트는 프론트엔드만 상시로 떠 있습니다. 태양계·중력·블랙홀 화면은 바로 되지만, NASA 데이터를 쓰는
+공개 사이트는 프론트엔드만 상시로 떠 있습니다. 태양계·중력·블랙홀·지구 주변 화면은 바로 되지만, NASA 데이터를 쓰는
 화면(외계행성 DB·광도곡선·BLS·사냥)은 백엔드가 필요합니다. 조사 결과는 백엔드 없이
 [바로 볼 수 있습니다](https://pale-blue-code.vercel.app/hunt/results). 백엔드는 비용 때문에 평소엔 꺼 두고 있어서,
 전부 보려면 아래 [시작하기](#시작하기)대로 로컬에서 실행해 주세요.
@@ -53,6 +53,7 @@ TESS 섹터 102–106에서 행성 카탈로그(TOI)에 없는 작은 왜성 328
 | 블랙홀 | GLSL 셰이더로 중력 렌즈 |
 | 외계행성 DB | NASA Exoplanet Archive의 확인된 외계행성 6,000여 개 |
 | 광도곡선 · BLS | 케플러/TESS 데이터에서 트랜짓 검출. BLS는 직접 구현 |
+| 지구 주변 | 오래된 로켓 몸체 391개에 공개된 처리 기준을 적용. 아래로 / 멀리 / 그냥 두기와 그 이유 |
 
 **찾기**
 
@@ -132,10 +133,10 @@ NASA の公開データを使って、系外惑星について学んだり、実
 **しくみ**：整合フィルタ → 5σ → ノイズを落とす 5 つのチェック（edge・coherence・flare・symmetry・baseline）。
 しきい値は、実際の光度曲線に疑似シグナルを入れて回収する実験で決めました。
 
-**学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS。
+**学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS、地球周辺の古いロケット機体 391 個の処分方向。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-テスト：pytest 252 / vitest 283（push ごとに CI で実行）
+テスト：pytest 252 / vitest 296（push ごとに CI で実行）
 
 公開サイトはフロントエンドのみです。NASA データを使う画面は、ローカルでバックエンドを起動すると動きます。
 最終報告書は韓国語です：[`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -155,10 +156,10 @@ A web app for learning about exoplanets with NASA's public data, and for searchi
 **How it works**: matched filter → 5σ → five checks that reject instrument noise (edge, coherence, flare, symmetry, baseline).
 Thresholds were set with injection–recovery tests on real light curves.
 
-**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS.
+**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and where 391 old rocket bodies around Earth should be disposed of.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-Tests: pytest 252 / vitest 283, run in CI on every push.
+Tests: pytest 252 / vitest 296, run in CI on every push.
 
 The public site is frontend-only; the NASA-data pages need the backend running locally.
 The final report is in Korean (with an English abstract): [`docs/report/final-report.md`](./docs/report/final-report.md)
