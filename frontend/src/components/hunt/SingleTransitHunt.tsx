@@ -12,6 +12,7 @@ import {
 import MonotransitCurveChart from './MonotransitCurveChart'
 import EarthSizeDossier from './EarthSizeDossier'
 import {
+  CHECK_COUNT,
   DISCRIMINATOR_LABEL,
   DISPOSITION_ORDER,
   jupiterRadiusLabel,
@@ -196,7 +197,7 @@ function SurvivorCard({ s }: { s: MonotransitSurvivor }) {
         </span>
       </div>
       <p className="mb-3 text-sm text-emerald-300/80">
-        유의성과 네 판별을 모두 통과했습니다 — 사람이 직접 볼 가치가 있는 후보입니다.
+        유의성과 검사 {CHECK_COUNT}개를 모두 통과했습니다 — 사람이 직접 볼 가치가 있는 후보입니다.
       </p>
       <dl className="mb-3 flex flex-wrap gap-x-6 gap-y-1">
         <Stat label="깊이" value={`${(s.depth * 100).toFixed(3)}%`} />
@@ -247,7 +248,7 @@ function HowItWorks() {
   const steps = [
     ['①', '진짜 별빛을 받아옵니다', '우주망원경 TESS가 실제로 찍은 밝기 곡선.'],
     ['②', '딱 한 번의 그림자를 찾습니다', '행성이 별 앞을 스칠 때 잠깐 어두워지는 그 한 번.'],
-    ['③', '착시를 걸러냅니다', '계기 잡음·별 자체의 깜빡임을 네 가지로 솎아냅니다.'],
+    ['③', '착시를 걸러냅니다', `계기 잡음·별 자체의 깜빡임을 검사 ${CHECK_COUNT}개로 솎아냅니다.`],
   ]
   return (
     <div className="grid gap-3 sm:grid-cols-3">

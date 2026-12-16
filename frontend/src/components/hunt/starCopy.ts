@@ -19,10 +19,11 @@ export function warmth(teff: number | null): string | null {
   return '태양보다 차가운 별'
 }
 
-// TESS-band apparent brightness (smaller Tmag = brighter).
+// TESS-band apparent brightness (smaller Tmag = brighter). None of these is visible to the naked
+// eye (its limit is about magnitude 6), so the words only compare the pool's stars with each other.
 export function brightness(tmag: number | null): string | null {
   if (tmag == null) return null
-  if (tmag < 9) return '맨눈에 가까운 밝기'
+  if (tmag < 9) return '아주 밝은 편'
   if (tmag < 11) return '밝은 편'
   return '어두운 편'
 }

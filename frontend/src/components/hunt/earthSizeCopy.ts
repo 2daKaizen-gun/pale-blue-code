@@ -23,6 +23,7 @@ export const EARTH_MAX_REARTH = 1.25
  * The Earth-size-sensitive targets from a hunt ledger: stars whose curve could have revealed a
  * planet at or below `earthMax` Earth radii, sharpest (smallest reachable planet) first. A star
  * with no measured reach (unsearched, or no radius) is not an Earth-size claim and is dropped.
+ * An unsearched star still carries a reach guessed from a nominal depth, so it is dropped by name.
  */
 export function selectEarthSizeTargets(
   ledger: MonotransitLedgerEntry[],
@@ -31,6 +32,7 @@ export function selectEarthSizeTargets(
   return ledger
     .filter(
       (e) =>
+        e.disposition !== 'not_fetched' &&
         e.min_planet_rearth != null &&
         Number.isFinite(e.min_planet_rearth) &&
         e.min_planet_rearth <= earthMax,

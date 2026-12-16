@@ -4,6 +4,7 @@ import type {
   SizeVerdict,
 } from '../../lib/api/monotransit'
 import {
+  CHECK_COUNT,
   formatEpochBjdTdb,
   formatMmag,
   formatPeriodDays,
@@ -245,6 +246,9 @@ describe('readout: one star = one honest sentence', () => {
     const s = starVerdictSentence(led('candidate'))
     expect(s).toContain('후보')
     expect(s).toContain('볼 가치')
+    // edge, coherence, flare, symmetry, baseline: the search has run five since sub-11-18
+    expect(CHECK_COUNT).toBe(5)
+    expect(s).toContain('검사 5개')
   })
 
   it('an unfetched star never implies it was looked at', () => {

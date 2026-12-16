@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ApodWidget from '../components/apod/ApodWidget'
+import { learnPhases } from '../components/layout/navModel'
 
 /**
  * 홈 = 두 갈래 허브. 맨 위에서 배우기/사냥하기 두 진입점만 제시하고, 여정의
@@ -41,7 +42,7 @@ export default function HomePage() {
           </div>
           <p className="text-cosmos-muted text-sm leading-relaxed flex-1">
             행성을 어떻게 찾는지, 인류가 우주를 이해해온 순서 그대로 —
-            태양계에서 신호까지 여덟 단계를 차근차근.
+            태양계에서 사냥까지 {learnPhases.length}단계를 차근차근.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-sm text-cosmos-text group-hover:text-cosmos-nebula transition-colors">
             여정 시작 <span aria-hidden>→</span>

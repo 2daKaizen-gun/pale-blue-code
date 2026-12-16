@@ -32,7 +32,7 @@ export const DISPOSITION_LABEL: Record<HuntDisposition, string> = {
   not_fetched: '미수집',
 }
 
-// The four lone-event discriminators, in plain language for a rejection card.
+// The lone-event discriminators, in plain language for a rejection card.
 // Transliterations/instrument jargon unwound (2026-08-26): a person should read the *shape* that
 // gave the event away without a glossary — "세그먼트/램프/플레어" are named by what they look like,
 // the technical word kept in parentheses only where it still carries meaning.
@@ -43,6 +43,9 @@ export const DISCRIMINATOR_LABEL: Record<string, string> = {
   symmetry: '한쪽으로 기울어진 모양 (비대칭)',
   baseline: '양옆 밝기가 어긋남 (기울기·계단 위에 얹힘)',
 }
+
+/** How many checks a lone event has to pass. Counted, so no sentence falls behind the list again. */
+export const CHECK_COUNT = Object.keys(DISCRIMINATOR_LABEL).length
 
 export interface DispositionCount {
   disposition: HuntDisposition
@@ -101,7 +104,7 @@ export function starVerdictSentence(entry: MonotransitLedgerEntry): string {
   const floor = floorPct(entry.depth_floor)
   switch (entry.disposition) {
     case 'candidate':
-      return '유의성과 네 판별을 모두 통과한 단일 트랜짓 후보 — 사람이 직접 볼 가치가 있습니다.'
+      return `유의성과 검사 ${CHECK_COUNT}개를 모두 통과한 단일 트랜짓 후보 — 사람이 직접 볼 가치가 있습니다.`
     case 'rejected': {
       const reasons = entry.failed.map((f) => DISCRIMINATOR_LABEL[f] ?? f).join(', ')
       return `밝기가 잠깐 꺼졌지만 ${reasons || '판별에서 걸려'} — 행성이 아니라 계기·항성 신호로 판정했습니다.`

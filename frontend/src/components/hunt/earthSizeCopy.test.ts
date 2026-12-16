@@ -45,6 +45,11 @@ describe('selectEarthSizeTargets', () => {
     expect(selectEarthSizeTargets(ledger).map((e) => e.planet_name)).toEqual(['tic-2'])
   })
 
+  it('drops a star nobody has searched, even when it carries a nominal reach', () => {
+    const ledger = [entry('tic-1', 1.23, 'not_fetched', null), entry('tic-2', 0.6)]
+    expect(selectEarthSizeTargets(ledger).map((e) => e.planet_name)).toEqual(['tic-2'])
+  })
+
   it('respects a custom earthMax', () => {
     const ledger = [entry('tic-1', 1.0), entry('tic-2', 1.2)]
     expect(selectEarthSizeTargets(ledger, 1.1).map((e) => e.planet_name)).toEqual(['tic-1'])
