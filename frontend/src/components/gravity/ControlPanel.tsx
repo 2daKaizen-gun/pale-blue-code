@@ -54,7 +54,7 @@ const INTEGRATORS: { kind: IntegratorKind; label: string; hint: string }[] = [
   {
     kind: 'euler',
     label: 'Euler',
-    hint: '단순한 1차 방식: 에너지가 새어 궤도가 풀립니다',
+    hint: '단순한 1차 방식: 오차로 에너지가 늘어나 궤도가 점점 벌어집니다',
   },
   {
     kind: 'rk4',
@@ -167,7 +167,7 @@ export function ControlPanel({
             type="button"
             onClick={() => selectPreset(presetId)}
             aria-label="프리셋 다시 불러오기"
-            title="프리셋 다시 불러오기 — 깨끗이 재시드 (R)"
+            title="프리셋을 처음 상태로 다시 불러오기 (R)"
             className="rounded-lg px-3 py-1.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
           >
             ↻
@@ -264,7 +264,7 @@ export function ControlPanel({
           type="button"
           onClick={cycleFollow}
           aria-pressed={followIndex != null}
-          title="천체 추적 — 카메라가 따라갑니다 (클릭해 순환)"
+          title="카메라가 따라갈 천체 고르기 (누를 때마다 바뀜)"
           className={[
             'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
             followIndex != null

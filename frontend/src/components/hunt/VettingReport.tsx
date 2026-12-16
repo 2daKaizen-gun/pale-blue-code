@@ -85,12 +85,12 @@ function significanceNote(report: VettingReport): { label: string; body: string 
   if (report.significance == null) {
     return {
       label: '잡음과 비교: 보류',
-      body: '관측된 통과가 한 번뿐이라, 통과할 때마다 깊이가 같은지 비교할 수 없었습니다. 이 판단은 보류하고 네 검사를 진행했습니다. 한 번뿐인 통과는 단일 트랜짓 화면에서 따로 다룹니다.',
+      body: '관측된 통과가 한 번뿐이라, 통과할 때마다 깊이가 같은지 비교할 수 없었습니다. 이 판단은 보류하고 네 검사를 했습니다. 한 번뿐인 통과는 단일 트랜짓 화면에서 따로 다룹니다.',
     }
   }
   return {
     label: '잡음과 비교: 통과',
-    body: `통과할 때마다 비슷한 깊이로 어두워졌고, 신호 세기는 잡음의 ${report.significance.toFixed(1)}배입니다. 잡음과 구별되는 신호라서 아래 네 검사를 진행했습니다.`,
+    body: `통과할 때마다 비슷한 깊이로 어두워졌고, 신호 세기는 잡음의 ${report.significance.toFixed(1)}배입니다. 잡음과 구별되는 신호라서 아래 네 검사를 했습니다.`,
   }
 }
 

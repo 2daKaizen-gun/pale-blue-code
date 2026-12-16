@@ -76,7 +76,7 @@ export const TWO_BODY: Preset = {
   id: 'two-body',
   name: '2체 (비대칭, 이심률 0.3)',
   description:
-    '무거운 별과 가벼운 동반성이 공통 무게중심을 도는 타원 궤도. F = G·m₁·m₂ / r² 에서 나오는 케플러의 모양.',
+    '무거운 별과 가벼운 동반성이 공통 무게중심을 타원 궤도로 돕니다. F = G·m₁·m₂ / r² 을 계산하면 케플러가 말한 타원이 나옵니다.',
   G: G_CONST,
   // Deliberately coarse (T/120, not the T/600 of the other presets): TWO_BODY
   // is the Euler-vs-RK4 stage (PRD §3, the soul). At this step size RK4 still
@@ -115,7 +115,7 @@ export const TWO_BODY_CIRCULAR: Preset = {
   id: 'two-body-circular',
   name: '2체 (검증된 원형 쌍성)',
   description:
-    '같은 질량의 쌍성이 닫힌 원을 그림 — 보존 법칙으로 증명한 궤도. 수학적으로 가장 깨끗한 경우.',
+    '질량이 같은 두 별이 원 궤도를 돕니다. 에너지와 각운동량이 보존되는지 테스트로 확인한, 가장 단순한 경우입니다.',
   G: 1,
   recommendedDt: (Math.PI * Math.SQRT2) / 600,
   softening: 0,
@@ -156,7 +156,7 @@ export const THREE_BODY: Preset = {
   id: 'three-body',
   name: '3체 (figure-8 궤도)',
   description:
-    '같은 질량 세 개가 하나의 ∞ 모양 경로를 따라 서로를 쫓음 — 일반 공식이 없는 문제의 알려진 정확해. 아무것도 건드리지 않으면 영원히 춤춘다.',
+    '질량이 같은 세 천체가 ∞ 모양의 한 경로를 따라 돕니다. 일반 공식이 없는 3체 문제에서 알려진 주기적인 해입니다. 그대로 두면 같은 경로를 계속 돕니다.',
   G: 1,
   recommendedDt: T_FIG8 / 600,
   softening: 0,
@@ -204,7 +204,7 @@ export const BINARY: Preset = {
   id: 'binary',
   name: '쌍성 (질량비 3:2, 이심률 0.4)',
   description:
-    '질량이 비슷한 두 별이 공유하는 타원 궤도. 가벼운 별이 더 크게 흔들림 — 실제 별빛에서 보이지 않는 동반성을 드러내는 그 떨림.',
+    '질량이 비슷한 두 별이 서로의 주위를 타원 궤도로 돕니다. 가벼운 별이 더 크게 움직입니다. 실제 관측에서도 이런 흔들림으로 보이지 않는 짝별을 찾습니다.',
   G: 1,
   recommendedDt: T_BIN / 600,
   softening: 0,
@@ -287,7 +287,7 @@ function buildSolarSystem(): Preset {
     id: 'solar-system',
     name: '우리 태양계 (N체)',
     description:
-      'Phase 2를 다시 — 이번엔 모든 천체가 서로를 끌어당긴다. 궤도는 미리 그려주지 않는다; F = G·m₁·m₂ / r² 에서 저절로 나타난다.',
+      '태양계 화면과 달리 모든 천체가 서로를 끌어당깁니다. 궤도를 미리 정해 두지 않고, F = G·m₁·m₂ / r² 으로 계산한 결과를 보여줍니다.',
     G: SOLAR_G,
     recommendedDt: tMerc / 600,
     softening: 0.001,

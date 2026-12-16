@@ -22,7 +22,7 @@ export default function HomePage() {
         </h1>
         <p className="text-cosmos-muted text-sm leading-relaxed">
           비트가 모여 의미가 되고, 알고리즘이 우주를 그린다.<br />
-          두 갈래 중 하나로 시작하세요 — 배우거나, 직접 사냥하거나.
+          행성을 찾는 방법을 배우거나, 직접 찾아볼 수 있습니다.
         </p>
       </header>
 
@@ -37,15 +37,14 @@ export default function HomePage() {
             <span className="text-2xl" aria-hidden>📖</span>
             <span className="text-cosmos-text text-xl font-semibold">배우기</span>
             <span className="text-cosmos-subtle font-mono text-xs tracking-widest ml-1">
-              THE JOURNEY
+              {learnPhases.length}단계
             </span>
           </div>
           <p className="text-cosmos-muted text-sm leading-relaxed flex-1">
-            행성을 어떻게 찾는지, 인류가 우주를 이해해온 순서 그대로 —
-            태양계에서 사냥까지 {learnPhases.length}단계를 차근차근.
+            태양계에서 시작해 중력, 블랙홀, 외계행성을 거쳐 행성 신호를 찾는 방법까지 차례대로 배웁니다.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-sm text-cosmos-text group-hover:text-cosmos-nebula transition-colors">
-            여정 시작 <span aria-hidden>→</span>
+            태양계부터 시작 <span aria-hidden>→</span>
           </span>
         </Link>
 
@@ -58,15 +57,15 @@ export default function HomePage() {
             <span className="text-2xl" aria-hidden>🛰️</span>
             <span className="text-cosmos-text text-xl font-semibold">사냥하기</span>
             <span className="text-cosmos-nebula font-mono text-xs tracking-widest ml-1">
-              THE FRONTIER · 라이브
+              서버 필요
             </span>
           </div>
           <p className="text-cosmos-muted text-sm leading-relaxed flex-1">
-            진짜 하늘에서 직접. 아직 아무도 후보로 지목하지 않은 별을 우리 손으로 엽니다.
-            자동 파이프라인이 눈먼 틈을 겨눕니다 — 대부분은 빈손이지만, 그게 진짜 개척입니다.
+            아직 행성 후보 목록에 없는 별의 실제 관측 자료를 살펴봅니다. 자동 탐색이 놓치기 쉬운,
+            한 번만 지나간 행성을 찾습니다. 대부분의 별에서는 아무것도 나오지 않습니다.
           </p>
           <span className="mt-5 inline-flex items-center gap-2 text-sm text-cosmos-text group-hover:text-cosmos-nebula transition-colors">
-            개척지로 들어가기 <span aria-hidden>→</span>
+            별 살펴보기 <span aria-hidden>→</span>
           </span>
         </Link>
       </section>
@@ -77,7 +76,7 @@ export default function HomePage() {
       {/* 오늘의 하늘 — 매일 바뀌는 곁들임 */}
       <section>
         <h2 className="text-cosmos-nebula font-mono text-xs tracking-widest mb-6">
-          ASTRONOMY PICTURE OF THE DAY · 오늘의 하늘
+          오늘의 천문 사진 · NASA APOD
         </h2>
         <ApodWidget />
       </section>

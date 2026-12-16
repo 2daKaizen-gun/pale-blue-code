@@ -38,7 +38,7 @@ export default function ApodWidget() {
   if (error) {
     return (
       <div className="text-cosmos-muted text-sm font-mono">
-        ⚠ APOD 데이터를 불러오지 못했어: {error}
+        ⚠ 오늘의 천문 사진을 불러오지 못했습니다: {error}
       </div>
     )
   }

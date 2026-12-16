@@ -25,10 +25,10 @@ export default function BLSResultCard({ data }: Props) {
   return (
     <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
       <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-        가장 강한 후보 — {data.planet_name}
+        가장 강한 신호 · {data.planet_name}
       </p>
       <p className="mb-4 text-xl font-semibold text-cosmos-text">
-        {best.period.toFixed(2)}일 주기 궤도
+        {best.period.toFixed(2)}일마다 반복
       </p>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
         {rows.map(({ label, value, note }) => (

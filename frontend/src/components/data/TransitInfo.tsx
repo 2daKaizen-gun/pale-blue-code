@@ -19,7 +19,7 @@ function Row({ label, value }: { label: string; value: string | null }) {
 // δ = (Rp/R*)^2  →  Rp = R* × √δ  (R* ≈ 1 R☉ = 109.08 R⊕)
 function estimateRadius(depth: number): string {
   const rEarth = Math.sqrt(depth) * 109.08
-  return `지구의 ~${rEarth.toFixed(2)}배`
+  return `지구의 약 ${rEarth.toFixed(2)}배`
 }
 
 export default function TransitInfo({ fold, planet }: Props) {
@@ -35,7 +35,7 @@ export default function TransitInfo({ fold, planet }: Props) {
 
       <Row label="트랜짓 깊이" value={depthPct} />
       <Row
-        label="추정 반지름 (깊이로부터)"
+        label="추정 반지름 (깊이로 계산)"
         value={estRadius ? `${estRadius} *` : null}
       />
       <Row label="실측 반지름 (카탈로그)" value={knownRadius} />
@@ -47,7 +47,7 @@ export default function TransitInfo({ fold, planet }: Props) {
 
       {estRadius && (
         <p className="mt-3 font-mono text-xs text-cosmos-muted">
-          * 태양형 별 가정 (모항성 반지름 = 태양 1개)
+          * 별의 반지름이 태양과 같다고 가정한 값
         </p>
       )}
     </div>

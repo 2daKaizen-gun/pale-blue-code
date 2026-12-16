@@ -172,7 +172,7 @@ export default function ScatterPlot({ planets, selectedPlanet, onSelect }: Props
         style={{ top: 0, left: 0 }}
       />
       <p className="mt-1 font-mono text-xs text-cosmos-muted">
-        {data.length.toLocaleString()} planets plotted · click a dot to select
+        행성 {data.length.toLocaleString()}개 표시 · 점을 누르면 자세히 보기
       </p>
     </div>
   )

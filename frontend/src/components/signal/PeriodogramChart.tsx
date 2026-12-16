@@ -92,7 +92,7 @@ export default function PeriodogramChart({ data }: Props) {
         .attr('text-anchor', 'middle')
         .attr('fill', '#64748b')
         .attr('font-size', '12px')
-        .text('Period (days)')
+        .text('주기 (일)')
 
       root
         .append('text')
@@ -102,7 +102,7 @@ export default function PeriodogramChart({ data }: Props) {
         .attr('text-anchor', 'middle')
         .attr('fill', '#64748b')
         .attr('font-size', '12px')
-        .text('BLS Power')
+        .text('BLS 세기')
 
       // periodogram line
       const line = d3
@@ -139,7 +139,7 @@ export default function PeriodogramChart({ data }: Props) {
           .attr('fill', '#f59e0b')
           .attr('font-size', '11px')
           .attr('font-family', 'monospace')
-          .text(`peak ${bestPeriod.toFixed(2)} days`)
+          .text(`${bestPeriod.toFixed(2)}일`)
       }
     }
 
@@ -156,8 +156,8 @@ export default function PeriodogramChart({ data }: Props) {
     <div ref={containerRef} className="relative">
       <svg ref={svgRef} className="w-full" />
       <p className="mt-1 font-mono text-xs text-cosmos-muted">
-        {data.periods.length.toLocaleString()} period grid points · log scale · peak at{' '}
-        {data.best.period.toFixed(3)} days
+        주기 {data.periods.length.toLocaleString()}개를 비교 · 로그 눈금 · 가장 강한 주기{' '}
+        {data.best.period.toFixed(3)}일
       </p>
     </div>
   )

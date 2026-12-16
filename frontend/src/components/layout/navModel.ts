@@ -36,8 +36,8 @@ export const learnExtras: HuntItem[] = [
 export const huntItems: HuntItem[] = [
   // 맨 위: 백엔드가 꺼져 있어도 열리는 유일한 사냥 화면 (13-1)
   { to: '/hunt/results', emoji: '📊', label: '조사 결과', hint: '지금까지 찾아본 것' },
-  { to: '/hunt/frontier', emoji: '🛰️', label: 'Frontier', hint: '진짜 사냥 · 라이브' },
-  { to: '/hunt/pool', emoji: '📋', label: '표적 풀', hint: '후보 별 목록' },
+  { to: '/hunt/frontier', emoji: '🛰️', label: 'Frontier', hint: '직접 찾아보기' },
+  { to: '/hunt/pool', emoji: '📋', label: '표적 풀', hint: '살펴볼 별 목록' },
 ]
 
 /** 화면 전체를 3D로 채우는 경로. 제목이 없어서 모바일 메뉴 버튼 자리를 비워 둘 필요가 없다. */
