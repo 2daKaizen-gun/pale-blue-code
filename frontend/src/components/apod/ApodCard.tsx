@@ -78,7 +78,7 @@ export default function ApodCard({ apod }: Props) {
           rel="noopener noreferrer"
           className="flex aspect-video w-full items-center justify-center rounded-lg mb-4 border border-cosmos-border bg-cosmos-surface px-6 text-center text-sm text-cosmos-muted transition-colors hover:border-cosmos-nebula hover:text-cosmos-text"
         >
-          🔭 오늘의 APOD는 영상 / 인터랙티브 콘텐츠야 — apod.nasa.gov에서 보기 ↗
+          🔭 오늘의 APOD는 영상이나 인터랙티브 콘텐츠입니다. apod.nasa.gov에서 보기 ↗
         </a>
       )}
 

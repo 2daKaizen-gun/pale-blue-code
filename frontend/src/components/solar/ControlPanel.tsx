@@ -142,13 +142,13 @@ export function ControlPanel() {
         <div className="h-6 w-px bg-white/10" aria-hidden />
 
         {/* 진실 토글 D / T / A */}
-        <div role="group" aria-label="진실 토글" className="flex gap-1">
+        <div role="group" aria-label="실제 값으로 보기" className="flex gap-1">
           <ToggleButton
             label="거리"
             active={isScaleReal}
             onClick={toggleScaleMode}
             ariaLabel={`${
-              isScaleReal ? '거리 시각 모드로 (현재 진실)' : '거리 진실 모드로 (현재 시각)'
+              isScaleReal ? '거리를 보기 좋게 줄이기 (지금은 실제 비율)' : '거리를 실제 비율로 보기'
             } (단축키 D)`}
           />
           <ToggleButton
@@ -156,15 +156,15 @@ export function ControlPanel() {
             active={isRotationReal}
             onClick={toggleRotationMode}
             ariaLabel={`${
-              isRotationReal ? '자전 시각 모드로 (현재 진실)' : '자전 진실 모드로 (현재 시각)'
+              isRotationReal ? '자전을 보기 좋은 속도로 바꾸기 (지금은 실제 비율)' : '자전을 실제 비율로 보기'
             } (단축키 T)`}
           />
           <ToggleButton
-            label="전체 진실"
+            label="모두 실제로"
             active={isAllTruth}
             onClick={toggleAllTruth}
             ariaLabel={`${
-              isAllTruth ? '전체 시각 모드로 (현재 둘 다 진실)' : '전체 진실 모드 (거리 + 자전 동시)'
+              isAllTruth ? '거리와 자전을 보기 좋게 바꾸기 (지금은 실제 비율)' : '거리와 자전을 모두 실제 비율로 보기'
             } (단축키 A)`}
           />
         </div>
@@ -176,13 +176,13 @@ export function ControlPanel() {
           <IconButton
             icon="↺"
             onClick={reset}
-            ariaLabel="전체 리셋 (R) — 시간 + 모드 + 카메라"
+            ariaLabel="시간, 보기 설정, 카메라를 모두 처음으로 (R)"
           />
           <IconButton
             icon="🎥"
             size="base"
             onClick={resetCameraView}
-            ariaLabel="카메라 리셋 (C) — 자유 카메라로 복귀"
+            ariaLabel="카메라만 처음으로 (C)"
           />
         </div>
       </div>

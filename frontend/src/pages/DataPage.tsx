@@ -24,7 +24,7 @@ export default function DataPage() {
 
   // Start in loading state — there is always an initial planet to fetch
   const [loading, setLoading] = useState(true)
-  const [loadingMsg, setLoadingMsg] = useState('케플러 데이터 내려받는 중…')
+  const [loadingMsg, setLoadingMsg] = useState('관측 데이터를 내려받는 중…')
   const [error, setError] = useState<string | null>(null)
 
   const [view, setView] = useState<View>('raw')
@@ -48,7 +48,7 @@ export default function DataPage() {
     setLcData(null)
     setFoldData(null)
     setView('raw')
-    setLoadingMsg('케플러 데이터 내려받는 중…')
+    setLoadingMsg('관측 데이터를 내려받는 중…')
 
     try {
       const lc = await fetchLightCurve(name.trim())
@@ -99,7 +99,7 @@ export default function DataPage() {
         <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">PHASE 06</p>
         <h1 className="mb-1 text-3xl font-semibold text-cosmos-text">Data</h1>
         <p className="text-sm text-cosmos-muted">
-          실제 케플러 위성이 측정한 별빛의 파형 — 보이지 않는 행성의 지문
+          우주망원경이 실제로 측정한 별의 밝기입니다. 행성이 별 앞을 지나가면 잠깐 어두워집니다.
         </p>
       </header>
 
@@ -142,7 +142,7 @@ export default function DataPage() {
                       : 'text-cosmos-muted hover:text-cosmos-text'
                   }`}
                 >
-                  {v === 'raw' ? '광곡선' : '위상 접기'}
+                  {v === 'raw' ? '광도곡선' : '위상 접기'}
                 </button>
               ))}
             </div>
@@ -150,7 +150,7 @@ export default function DataPage() {
               to={`/signal?planet=${encodeURIComponent(planetName)}`}
               className="font-mono text-xs text-cosmos-nebula transition-colors hover:text-cosmos-text"
             >
-              신호 →
+              반복 신호 찾기 →
             </Link>
             <span className="font-mono text-xs text-cosmos-muted">
               {lcData.hostname} · {lcData.mission}
@@ -163,7 +163,7 @@ export default function DataPage() {
 
           {view === 'folded' && foldData == null && (
             <p className="font-mono text-xs text-cosmos-muted">
-              위상 접기 데이터 없음 (공전 주기 미확인)
+              공전 주기를 몰라서 위상 접기를 할 수 없습니다
             </p>
           )}
 

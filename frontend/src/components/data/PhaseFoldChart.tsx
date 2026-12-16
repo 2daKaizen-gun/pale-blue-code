@@ -95,7 +95,7 @@ export default function PhaseFoldChart({ data }: Props) {
         .attr('text-anchor', 'middle')
         .attr('fill', '#64748b')
         .attr('font-size', '12px')
-        .text('Orbital Phase')
+        .text('궤도 위상')
 
       root
         .append('text')
@@ -105,7 +105,7 @@ export default function PhaseFoldChart({ data }: Props) {
         .attr('text-anchor', 'middle')
         .attr('fill', '#64748b')
         .attr('font-size', '12px')
-        .text('Relative Brightness')
+        .text('상대 밝기')
 
       // folded line
       const line = d3
@@ -164,7 +164,7 @@ export default function PhaseFoldChart({ data }: Props) {
       <svg ref={svgRef} className="w-full" />
       {data.transit_depth != null && (
         <p className="mt-1 font-mono text-xs text-cosmos-muted">
-          Transit depth: {(data.transit_depth * 100).toFixed(3)}% · period: {data.period.toFixed(3)} days
+          트랜짓 깊이 {(data.transit_depth * 100).toFixed(3)}% · 주기 {data.period.toFixed(3)}일
         </p>
       )}
     </div>

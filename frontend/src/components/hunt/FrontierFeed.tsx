@@ -48,7 +48,7 @@ function StarCard({ star, onPick, busy }: { star: FrontierStar; onPick: Props['o
         )}
         {ly != null && <span>📏 약 {ly.toLocaleString()}광년 거리</span>}
       </div>
-      <span className="mt-1 font-mono text-xs text-cosmos-subtle">아직 후보로 지목되지 않았어요 →</span>
+      <span className="mt-1 font-mono text-xs text-cosmos-subtle">아직 후보 목록에 없음 →</span>
     </button>
   )
 }
@@ -66,7 +66,7 @@ export default function FrontierFeed({ mission, onPick, busy }: Props) {
       .catch(
         (e) =>
           live &&
-          setResult({ pool: null, error: e instanceof Error ? e.message : '피드를 불러오지 못했습니다' }),
+          setResult({ pool: null, error: e instanceof Error ? e.message : '별 목록을 불러오지 못했습니다' }),
       )
     return () => {
       live = false
@@ -83,7 +83,7 @@ export default function FrontierFeed({ mission, onPick, busy }: Props) {
     return (
       <div className="flex items-center gap-3 rounded-lg border border-cosmos-border bg-cosmos-surface p-5">
         <Spinner />
-        <p className="font-mono text-xs text-cosmos-muted">갓 내린 하늘을 불러오는 중…</p>
+        <p className="font-mono text-xs text-cosmos-muted">최근 관측한 별을 불러오는 중…</p>
       </div>
     )
   }
@@ -99,10 +99,10 @@ export default function FrontierFeed({ mission, onPick, busy }: Props) {
     <section className="flex flex-col gap-4">
       <div className="flex flex-col gap-1 border-l-2 border-cosmos-nebula pl-3">
         <h2 className="text-lg font-semibold text-cosmos-text">
-          갓 내린 하늘{pool.latest_sector != null && <span className="text-cosmos-muted"> — TESS 섹터 {pool.latest_sector}</span>}
+          최근 관측한 별{pool.latest_sector != null && <span className="text-cosmos-muted"> · TESS 섹터 {pool.latest_sector}</span>}
         </h2>
         <p className="text-xs text-cosmos-muted">
-          TESS 최신 섹터의 데이터로, 아직 어떤 행성 카탈로그(TOI)에도 오르지 않은 별들입니다. 하나를 골라 직접 판별해보세요.
+          TESS의 최신 섹터에서 관측했고, 아직 행성 후보 목록(TOI)에 없는 별입니다. 하나를 골라 살펴보세요.
           {built && <span className="text-cosmos-subtle"> · 마지막 갱신 {built}</span>}
         </p>
       </div>

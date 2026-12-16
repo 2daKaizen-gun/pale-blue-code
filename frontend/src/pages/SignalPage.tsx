@@ -63,7 +63,8 @@ export default function SignalPage() {
         <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">PHASE 07</p>
         <h1 className="mb-1 text-3xl font-semibold text-cosmos-text">Signal</h1>
         <p className="text-sm text-cosmos-muted">
-          잡음 바다에서 반복 신호를 찾아내는 알고리즘 — 케플러 위성이 행성을 발견한 방법
+          별이 일정한 간격으로 어두워지는 신호를 찾는 알고리즘(BLS)입니다. 케플러 위성의 행성들도 이런 반복 신호로
+          찾았습니다.
         </p>
       </header>
 
@@ -81,17 +82,17 @@ export default function SignalPage() {
           disabled={loading || !planetName.trim()}
           className="rounded-lg border border-cosmos-nebula bg-cosmos-elevated px-4 py-2 font-mono text-sm text-cosmos-nebula transition-colors hover:bg-cosmos-nebula hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
         >
-          FIND PERIOD
+          주기 찾기
         </button>
       </div>
 
       {!loading && !error && !blsData && (
         <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3 text-center">
           <p className="font-mono text-sm text-cosmos-muted">
-            행성 이름을 입력하고 FIND PERIOD를 누르세요
+            행성 이름을 입력하고 ‘주기 찾기’를 누르세요
           </p>
           <p className="font-mono text-xs text-cosmos-muted opacity-60">
-            케플러 광도곡선 캐시가 없으면 먼저 Data 페이지에서 불러오세요
+            광도곡선을 아직 받지 않은 행성은 Data 페이지에서 먼저 불러오세요
           </p>
         </div>
       )}
@@ -100,10 +101,10 @@ export default function SignalPage() {
         <div className="flex min-h-[40vh] flex-col items-center justify-center gap-3">
           <Spinner />
           <p className="font-mono text-xs text-cosmos-muted">
-            65,000개 밝기 측정값에서 반복 신호 탐색 중…
+            65,000개 밝기 측정값에서 반복 신호를 찾는 중…
           </p>
           <p className="font-mono text-xs text-cosmos-muted opacity-60">
-            최초 실행 시 최대 60초 소요됩니다
+            처음에는 최대 60초 걸립니다
           </p>
         </div>
       )}

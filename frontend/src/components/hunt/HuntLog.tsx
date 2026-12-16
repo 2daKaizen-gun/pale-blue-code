@@ -24,7 +24,7 @@ export default function HuntLog({ stats, onClear }: Props) {
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-cosmos-border bg-cosmos-surface p-5">
       <div className="flex items-center justify-between">
-        <p className="font-mono text-xs tracking-widest text-cosmos-muted">사냥 기록</p>
+        <p className="font-mono text-xs tracking-widest text-cosmos-muted">탐색 기록</p>
         {onClear && (
           <button
             onClick={onClear}
@@ -36,29 +36,28 @@ export default function HuntLog({ stats, onClear }: Props) {
       </div>
 
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-        <Figure value={hunts} label="번 사냥" />
+        <Figure value={hunts} label="번 탐색" />
         <Figure
           value={candidates}
           label="후보"
           highlight={candidates > 0}
         />
-        <Figure value={emptyHands} label="빈손" muted />
+        <Figure value={emptyHands} label="후보 아님" muted />
         {weak > 0 && <Figure value={weak} label="애매" muted />}
       </div>
 
       <p className="text-sm text-cosmos-muted">
         {candidates > 0 ? (
           <>
-            신뢰 후보 <span className="text-emerald-300">{candidates}건</span> — 개척지에서 드문
-            순간입니다. 판별 근거와 함께 발견 기록으로 남기세요.
+            신뢰할 만한 후보가 <span className="text-emerald-300">{candidates}건</span> 나왔습니다. 드문
+            결과이니 검사 근거와 함께 저장해 두세요.
           </>
         ) : hunts > 0 ? (
           <>
-            아직 빈손입니다 — <span className="text-cosmos-text">개척은 원래 이렇습니다.</span> 대부분의
-            별에는 행성이 없고, "여기엔 없다"도 정직한 결과입니다.
+            아직 후보가 없습니다. 대부분의 별에서는 행성 신호가 나오지 않습니다.
           </>
         ) : (
-          <>아직 사냥한 별이 없습니다.</>
+          <>아직 살펴본 별이 없습니다.</>
         )}
       </p>
 
@@ -66,7 +65,7 @@ export default function HuntLog({ stats, onClear }: Props) {
         <p className="font-mono text-xs text-cosmos-subtle">
           그 외 {recorded > 0 && <>이미 기록됨 {recorded}</>}
           {recorded > 0 && noLc > 0 && ' · '}
-          {noLc > 0 && <>광도곡선 없음 {noLc}</>} — 사냥 전에 걸러진 별들 (사냥 횟수에 미포함)
+          {noLc > 0 && <>광도곡선 없음 {noLc}</>} (탐색 횟수에는 넣지 않았습니다)
         </p>
       )}
     </div>

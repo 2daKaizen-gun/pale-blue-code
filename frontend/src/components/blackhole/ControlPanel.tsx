@@ -78,7 +78,7 @@ export function ControlPanel() {
                   type="button"
                   onClick={() => setSteps(s)}
                   aria-pressed={active}
-                  title={`픽셀당 RK4 ${s}단계 — 많을수록 고리는 선명하고 GPU 부담은 커집니다`}
+                  title={`픽셀당 RK4 ${s}단계. 많을수록 고리가 선명하지만 GPU를 더 씁니다`}
                   className={[
                     'rounded-lg px-3 py-1.5 text-sm font-medium tabular-nums transition-colors',
                     active

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import * as d3 from 'd3'
 import type { MonotransitCurve, MonotransitCurveEvent } from '../../lib/api/monotransit'
-import { DISCRIMINATOR_LABEL } from './monotransitCopy'
+import { DISCRIMINATOR_SHORT } from './monotransitCopy'
 
 /**
  * The light curve behind a star's verdict (sub-11-13) — the last legibility piece. It draws the
@@ -32,7 +32,7 @@ function eventFate(e: MonotransitCurveEvent): string {
 // for EVERY event with a failed gate, even an insignificant one: a sub-threshold blip that also
 // sits on a segment edge reads as the instrument artifact it is, not a wistful near-miss.
 function failedShort(e: MonotransitCurveEvent): string {
-  return (e.failed_checks ?? []).map((f) => DISCRIMINATOR_LABEL[f]?.split(' ')[0] ?? f).join(' · ')
+  return (e.failed_checks ?? []).map((f) => DISCRIMINATOR_SHORT[f] ?? f).join(', ')
 }
 
 export default function MonotransitCurveChart({ curve }: { curve: MonotransitCurve }) {
@@ -140,9 +140,9 @@ export default function MonotransitCurveChart({ curve }: { curve: MonotransitCur
       <p className="mt-1 font-mono text-[10px] text-cosmos-subtle">
         {curve.point_count.toLocaleString()}점 표시
         {curve.original_count !== curve.point_count && (
-          <> · {curve.original_count.toLocaleString()}점에서 솎음</>
+          <> · {curve.original_count.toLocaleString()}점 가운데</>
         )}{' '}
-        · 세로선 = 검출기가 찾은 밝기 꺼짐 (초록 후보 · 빨강 기각 · 회색 잡음)
+        · 세로선 = 어두워진 곳 (초록 후보 · 빨강 기각 · 회색 잡음)
       </p>
       {curve.events.length > 0 && (
         <ul className="mt-1 space-y-0.5">
@@ -152,9 +152,9 @@ export default function MonotransitCurveChart({ curve }: { curve: MonotransitCur
                 ●
               </span>
               <span>
-                밝기 꺼짐 {curve.events.length > 1 ? i + 1 : ''} {e.significance != null ? `잡음의 ${e.significance.toFixed(2)}배` : '유의성 보류'} ·{' '}
+                신호 {curve.events.length > 1 ? i + 1 : ''} {e.significance != null ? `잡음의 ${e.significance.toFixed(2)}배` : '비교 보류'} ·{' '}
                 {eventFate(e)}
-                {(e.failed_checks ?? []).length > 0 && <> · {failedShort(e)}에 걸림</>}
+                {(e.failed_checks ?? []).length > 0 && <> · 걸린 검사: {failedShort(e)}</>}
               </span>
             </li>
           ))}

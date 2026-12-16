@@ -77,30 +77,30 @@ export default function PoolTargetsPage() {
     <div className="flex flex-col gap-6">
       <header>
         <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-          FRONTIER · 어디를 겨눌까
+          FRONTIER · 어떤 별을 볼까
         </p>
         <h1 className="mb-2 flex items-center gap-2 text-3xl font-semibold text-cosmos-text">
           <span aria-hidden>🎯</span> 행성 크기 표적
         </h1>
         <p className="max-w-2xl text-sm text-cosmos-muted">
-          트랜짓 깊이는 별의 원반에서 가려진 넓이 — 즉 동반체의 반지름을 말합니다 (R
-          <sub>행성</sub> = √깊이 × R<sub>별</sub>). 그래서 <strong className="text-cosmos-text">별이
-          작을수록</strong> 검출되는 밝기 꺼짐은 더 작은, 더 행성 같은 동반체를 뜻합니다. 개척지 풀은 이제
-          이 사냥을 위해 <strong className="text-cosmos-text">작은 별부터</strong> 골라 담습니다
-          (밝기순이 아니라). 그래서 대부분이 행성 크기 표적이고, 가장 작은 건 진짜 M 왜성이라 검출
-          바닥이 지구 크기 행성까지 닿습니다. 아래는 별마다 그 최소 검출가능 행성 반지름입니다.
+          별빛이 얼마나 어두워지는지를 보면 앞을 지나간 천체의 크기를 알 수 있습니다 (R
+          <sub>행성</sub> = √깊이 × R<sub>별</sub>). 같은 깊이라도{' '}
+          <strong className="text-cosmos-text">별이 작을수록</strong> 지나간 천체도 작습니다. 그래서 밝은
+          별이 아니라 <strong className="text-cosmos-text">작은 별부터</strong> 골랐습니다. 가장 작은 별은
+          M 왜성이고, 지구만 한 행성까지 볼 수 있습니다. 아래 목록은 별마다 볼 수 있는 가장 작은 행성의
+          크기입니다.
         </p>
       </header>
 
       {loading && (
         <div className="flex items-center gap-3 text-sm text-cosmos-muted">
-          <Spinner /> 풀을 평가하는 중…
+          <Spinner /> 별을 분류하는 중…
         </div>
       )}
 
       {error && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4 text-sm text-amber-200">
-          <p className="mb-2">풀을 불러오지 못했습니다 — {error}</p>
+          <p className="mb-2">별 목록을 불러오지 못했습니다: {error}</p>
           <button onClick={run} className="font-mono text-xs text-cosmos-nebula hover:text-cosmos-text">
             다시 시도 →
           </button>
@@ -134,15 +134,16 @@ export default function PoolTargetsPage() {
           </ul>
 
           <p className="text-xs text-cosmos-subtle">
-            바닥 깊이 {(data.summary.depth_floor * 100).toFixed(2)}% 기준, 행성/별 경계 목성 반지름의 {data.summary.planet_max_rjup}배.
-            반지름은 크기만 말할 뿐 질량은 아닙니다 — 진짜 후보는 질량 확인이 더 필요합니다.
+            {(data.summary.depth_floor * 100).toFixed(2)}% 어두워지는 신호까지 본다고 하고, 목성 반지름의{' '}
+            {data.summary.planet_max_rjup}배까지를 행성으로 계산했습니다. 크기만으로는 질량을 알 수 없어서, 후보가
+            나오면 질량도 확인해야 합니다.
           </p>
         </>
       )}
 
       <p className="mt-2 text-xs text-cosmos-subtle">
         <Link to="/hunt/frontier" className="text-cosmos-nebula hover:text-cosmos-text">
-          ← 개척지 허브로
+          ← Frontier로 돌아가기
         </Link>
       </p>
     </div>

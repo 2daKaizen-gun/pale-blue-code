@@ -26,7 +26,7 @@ export default function EarthSizeDossier({ ledger }: { ledger: MonotransitLedger
     <section className="flex flex-col gap-3 rounded-lg border border-cosmos-nebula/30 bg-cosmos-nebula/5 p-5">
       <div>
         <p className="mb-1 font-mono text-[11px] tracking-widest text-cosmos-nebula">
-          여기까지 우리 눈이 닿았다 — 지구크기 감도
+          지구 크기까지 볼 수 있는 별
         </p>
         <h2 className="text-sm font-semibold text-cosmos-text">
           {dossierHeadline(targets.length, nCandidates)}

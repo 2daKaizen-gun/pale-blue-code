@@ -58,9 +58,9 @@ const MISSION: Record<Mission, MissionCopy> = {
     idLabel: 'KIC',
     catalog: 'KOI',
     intro:
-      '아무도 기록하지 않은 별을 실제로 사냥한다 — KOI 카탈로그에 없는 별을 골라, 우리 판별기로 직접 거른다. 케플러는 하늘의 0.25%를 4년간 깊게 응시했다. 대부분은 빈손이고, 그 빈손도 정직한 결과다.',
-    lcLoading: '케플러 광도곡선 수신 중…',
-    noLcHint: '이 별은 케플러가 관측하지 않았어요 — 광도곡선이 없습니다. 다른 KIC로 시도해보세요.',
+      'KOI 카탈로그에 없는 별을 골라 행성 신호가 있는지 찾아보고, 나온 신호를 네 가지로 검사합니다. 케플러는 하늘의 0.25%를 4년 동안 관측했습니다. 대부분의 별에서는 행성 신호가 나오지 않습니다.',
+    lcLoading: '케플러 광도곡선을 받는 중…',
+    noLcHint: '케플러가 관측하지 않은 별이라 광도곡선이 없습니다. 다른 KIC 번호를 입력해 보세요.',
   },
   tess: {
     phaseLabel: 'FRONTIER · TESS',
@@ -68,9 +68,9 @@ const MISSION: Record<Mission, MissionCopy> = {
     idLabel: 'TIC',
     catalog: 'TOI',
     intro:
-      '아무도 기록하지 않은 별을 실제로 사냥한다 — TOI 카탈로그에 없는 별을 골라, 우리 판별기로 직접 거른다. TESS는 하늘의 ~85%를 훑지만 한 구역을 겨우 ~27일만 본다. 얕게 보는 만큼 판별도 겸손해야 한다 — 그 정직함이 아래에 배지로 드러난다.',
-    lcLoading: 'TESS 광도곡선 수신 중…',
-    noLcHint: '이 별은 TESS가 관측하지 않았어요 — SPOC 광도곡선이 없습니다. 다른 TIC로 시도해보세요.',
+      'TOI 카탈로그에 없는 별을 골라 행성 신호가 있는지 찾아보고, 나온 신호를 네 가지로 검사합니다. TESS는 하늘의 약 85%를 관측하지만 한 구역을 약 27일만 봅니다. 통과를 몇 번밖에 못 본 신호는 모든 검사를 통과해도 “잠정”으로 표시합니다.',
+    lcLoading: 'TESS 광도곡선을 받는 중…',
+    noLcHint: '이 별은 TESS의 SPOC 광도곡선이 없습니다. 다른 TIC 번호를 입력해 보세요.',
   },
 }
 
@@ -200,7 +200,7 @@ export default function FrontierHuntPage() {
       const pick = await frontierRandom(mission)
       await onPick(pick.kic_id, pick.star)
     } catch (e) {
-      setError(e instanceof Error ? e.message : '무작위 별을 뽑지 못했습니다')
+      setError(e instanceof Error ? e.message : '별을 고르지 못했습니다')
     }
   }, [onPick, mission])
 
@@ -211,17 +211,17 @@ export default function FrontierHuntPage() {
     (recorded !== null || vetReport !== null || vetError !== null || error !== null)
 
   const loadingMessage = checkLoading
-    ? `${m.catalog} 카탈로그와 대조 중 — 이미 기록된 별인지 확인…`
+    ? `${m.catalog} 카탈로그에 이미 있는 별인지 확인하는 중…`
     : lcLoading
       ? m.lcLoading
-      : '밝기 측정값에서 반복 신호 탐색 중…'
+      : '밝기 측정값에서 반복 신호를 찾는 중…'
 
   return (
     <div className="flex flex-col gap-6">
       <header>
         <div className="mb-1 flex items-center gap-3">
           <Link to="/hunt/frontier" className="font-mono text-xs text-cosmos-nebula hover:text-cosmos-text">
-            ← 하늘 고르기
+            ← Frontier로 돌아가기
           </Link>
           <p className="font-mono text-xs tracking-widest text-cosmos-muted">{m.phaseLabel}</p>
         </div>
@@ -246,7 +246,7 @@ export default function FrontierHuntPage() {
             disabled={busy}
             className="self-start font-mono text-xs text-cosmos-nebula transition-colors hover:text-cosmos-text disabled:cursor-not-allowed disabled:opacity-40"
           >
-            ← 타깃 선택으로
+            ← 별 고르기로
           </button>
 
           {/* First look — this star's identity, framed in time ("N일 전 도착, 아무도
@@ -259,7 +259,7 @@ export default function FrontierHuntPage() {
               <Spinner />
               <p className="font-mono text-xs text-cosmos-muted">{loadingMessage}</p>
               <p className="font-mono text-xs text-cosmos-muted opacity-60">
-                최초 실행 시 최대 90초 소요됩니다
+                처음에는 최대 90초 걸립니다
               </p>
             </div>
           )}
@@ -275,17 +275,17 @@ export default function FrontierHuntPage() {
             <Reveal>
               <div className="flex flex-col gap-3 rounded-lg border border-cosmos-border bg-cosmos-surface p-5">
                 <p className="font-mono text-xs tracking-widest text-cosmos-muted">
-                  이미 기록된 천체
+                  이미 카탈로그에 있는 별
                 </p>
                 <p className="text-sm text-cosmos-muted">
                   <span className="font-mono text-cosmos-text">{m.idLabel} {recorded.kic_id}</span>
-                  은(는) 이미 {m.catalog} 카탈로그에 기록되어 있습니다 — 단독 탐색 대상이 아닙니다.
-                  이 별의 항목:
+                  은(는) 이미 {m.catalog} 카탈로그에 있어서 여기서는 찾지 않습니다. 카탈로그의 기록은
+                  다음과 같습니다.
                 </p>
                 <ul className="flex flex-col gap-1 font-mono text-xs text-cosmos-muted">
                   {recorded.entries.map((e) => (
                     <li key={e.kepoi_name}>
-                      <span className="text-cosmos-text">{e.kepoi_name}</span> — {e.disposition}
+                      <span className="text-cosmos-text">{e.kepoi_name}</span> · {e.disposition}
                     </li>
                   ))}
                 </ul>
@@ -307,13 +307,13 @@ export default function FrontierHuntPage() {
                 <div className="flex items-center gap-3 rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
                   <Spinner />
                   <p className="font-mono text-xs text-cosmos-muted">
-                    네 관문으로 신호를 심문하는 중…
+                    네 가지 검사를 하는 중…
                   </p>
                 </div>
               )}
               {vetError && (
                 <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5 font-mono text-xs text-cosmos-muted">
-                  판별을 실행하지 못했습니다: {vetError}
+                  검사하지 못했습니다: {vetError}
                 </div>
               )}
               {vetReport && (
@@ -344,20 +344,20 @@ export default function FrontierHuntPage() {
           {done && (
             <div className="flex flex-col gap-3 border-t border-cosmos-border pt-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-cosmos-muted">
-                개척은 반복입니다 — 대부분 빈손이고, 그 빈손도 결과입니다. 계속 사냥해보세요.
+                대부분의 별에서는 행성 신호가 나오지 않습니다. 다른 별도 살펴보세요.
               </p>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <button
                   onClick={huntAgain}
                   className="w-full rounded-lg border border-cosmos-nebula bg-cosmos-elevated px-4 py-2 font-mono text-sm text-cosmos-nebula transition-colors hover:bg-cosmos-nebula hover:text-white sm:w-auto"
                 >
-                  🎲 다른 미기록 별 사냥
+                  🎲 다른 별 고르기
                 </button>
                 <button
                   onClick={reset}
                   className="w-full rounded-lg border border-cosmos-border px-4 py-2 font-mono text-sm text-cosmos-muted transition-colors hover:text-cosmos-text sm:w-auto"
                 >
-                  타깃 선택으로
+                  별 고르기로
                 </button>
               </div>
             </div>
@@ -366,9 +366,9 @@ export default function FrontierHuntPage() {
       )}
 
       <p className="mt-2 text-xs text-cosmos-subtle">
-        판별기를 배우려면 알려진 사례로 시작하세요 —{' '}
+        검사 방법을 먼저 연습하려면{' '}
         <Link to="/hunt" className="text-cosmos-nebula hover:text-cosmos-text">
-          Hunt(시연용 데모)
+          알려진 예제로 배우기
         </Link>
       </p>
     </div>

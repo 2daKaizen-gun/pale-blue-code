@@ -8,27 +8,27 @@ interface Props {
 // (KOIMatchCard precedent). Honesty rule (PRD §7): never assert "confirmed planet".
 const GATE_LABEL: Record<CheckName, string> = {
   odd_even: '홀·짝 깊이',
-  secondary: '반대편 검사',
+  secondary: '반대편의 어두워짐',
   shape: '어두워짐 모양',
   size: '크기와 신호',
 }
 
 const COPY: Record<CheckName, { pass: string; fail: string }> = {
   odd_even: {
-    pass: '홀수번째와 짝수번째 어두워짐의 깊이가 같습니다. 매번 같은 것이 별 앞을 지나갔다는 뜻 — 행성다움.',
-    fail: '홀·짝 깊이가 다릅니다. 서로 다른 두 별이 번갈아 가린 흔적일 수 있어요 — 쌍성 의심.',
+    pass: '홀수번째와 짝수번째 어두워짐의 깊이가 비슷합니다. 매번 같은 천체가 지나갔다는 뜻으로, 행성일 때 나오는 결과입니다.',
+    fail: '홀수번째와 짝수번째의 깊이가 다릅니다. 두 별이 번갈아 가리는 쌍성일 수 있습니다.',
   },
   secondary: {
-    pass: '행성 반대편에서 추가로 어두워지지 않습니다. 동반체가 스스로 빛나지 않는다는 뜻 — 행성다움.',
-    fail: '반대편에서도 어두워집니다. 스스로 빛나는 동반성 — 행성이 아니라 별일 수 있어요.',
+    pass: '반대편에 있을 때는 어두워지지 않습니다. 지나간 천체가 스스로 빛나지 않는다는 뜻으로, 행성일 때 나오는 결과입니다.',
+    fail: '반대편에 있을 때도 어두워집니다. 지나간 천체가 스스로 빛나는 별일 수 있습니다.',
   },
   shape: {
-    pass: '어두워짐의 바닥이 평평합니다(U자). 온전한 원반이 별 앞을 가로질렀어요 — 행성다움.',
-    fail: '바닥이 뾰족합니다(V자). 스치듯 지나간 쌍성일 수 있어요.',
+    pass: '어두워짐의 바닥이 평평합니다(U자). 천체가 별 앞을 완전히 가로질렀다는 뜻으로, 행성일 때 나오는 결과입니다.',
+    fail: '바닥이 뾰족합니다(V자). 별의 가장자리만 가리는 쌍성일 수 있습니다.',
   },
   size: {
     pass: '신호가 선명하고 추정 크기가 행성 범위 안입니다.',
-    fail: '추정 크기가 항성급이거나 신호가 약합니다 — 행성이라기엔 무리.',
+    fail: '추정 크기가 별만큼 크거나 신호가 약합니다. 행성으로 보기 어렵습니다.',
   },
 }
 
@@ -42,19 +42,19 @@ const TRUST: Record<
     ring: 'border-emerald-500/50 bg-emerald-500/10',
     badge: 'border-emerald-400/50 bg-emerald-500/10 text-emerald-300',
     label: '신뢰할 만한 후보',
-    line: '네 검사를 모두 통과했습니다 — 행성 후보로서 신뢰할 만합니다.',
+    line: '네 검사를 모두 통과했습니다. 행성 후보로 믿을 만합니다.',
   },
   weak: {
     ring: 'border-amber-500/50 bg-amber-500/10',
     badge: 'border-amber-400/50 bg-amber-500/10 text-amber-300',
     label: '검토 필요',
-    line: '일부 검사에서 애매합니다 — 후보이지만 추가 검토가 필요합니다.',
+    line: '일부 검사의 결과가 애매합니다. 후보이지만 더 검토해야 합니다.',
   },
   unlikely: {
     ring: 'border-cosmos-border bg-cosmos-bg',
     badge: 'border-cosmos-subtle bg-cosmos-bg text-cosmos-muted',
     label: '행성 아닐 가능성 높음',
-    line: '쌍성·위양성 가능성이 높습니다 — 후보로 보고하지 않는 것을 권합니다.',
+    line: '쌍성이거나 가짜 신호일 가능성이 높습니다. 후보로 보고하지 않는 것이 좋습니다.',
   },
 }
 
@@ -69,7 +69,7 @@ function metricHint(check: VettingCheck): string | null {
     case 'shape':
       return `평평한 바닥 비율 ${f(m.flat_frac, 2)}`
     case 'size':
-      return `신호세기 S/N ${f(m.snr, 1)} · 상대크기 Rp/Rs ${f(m.rp_rs, 3)}`
+      return `신호 세기 S/N ${f(m.snr, 1)} · 상대 크기 Rp/Rs ${f(m.rp_rs, 3)}`
     default:
       return null
   }
@@ -84,13 +84,13 @@ function metricHint(check: VettingCheck): string | null {
 function significanceNote(report: VettingReport): { label: string; body: string } {
   if (report.significance == null) {
     return {
-      label: '검출 유의성 — 보류',
-      body: '관측된 통과가 하나뿐이라 트랜짓 사이의 일관성을 잴 수 없었습니다 — 유의성 판단은 보류하고 네 관문으로 넘어갔습니다. 단일 통과의 유의성은 다음 단계(단일 트랜짓 탐지)의 몫입니다.',
+      label: '잡음과 비교: 보류',
+      body: '관측된 통과가 한 번뿐이라, 통과할 때마다 깊이가 같은지 비교할 수 없었습니다. 이 판단은 보류하고 네 검사를 했습니다. 한 번뿐인 통과는 단일 트랜짓 화면에서 따로 다룹니다.',
     }
   }
   return {
-    label: '검출 유의성 — 통과',
-    body: `이 봉우리는 트랜짓마다 같은 깊이로 어두워져, 잡음의 ${report.significance.toFixed(1)}배 크기로 솟았습니다 — 감식대에 올릴 만한 진짜 검출입니다. 그래서 네 관문을 돌렸고, 아래 판정은 그 위에서 내린 것입니다.`,
+    label: '잡음과 비교: 통과',
+    body: `통과할 때마다 비슷한 깊이로 어두워졌고, 신호 세기는 잡음의 ${report.significance.toFixed(1)}배입니다. 잡음과 구별되는 신호라서 아래 네 검사를 했습니다.`,
   }
 }
 
@@ -100,7 +100,7 @@ function aliasNote(report: VettingReport): string | null {
   if (Math.abs(report.alias_factor - 1) < 1e-6) return null
   const f = report.alias_factor
   const rel = f > 1 ? `${Math.round(f)}배` : `1/${Math.round(1 / f)}배`
-  return `주기 신호 탐색기(BLS)는 ${report.bls_period.toFixed(3)}일 신호에 반응했지만, 반복 구조가 진짜 주기는 그 ${rel}인 ${report.period.toFixed(3)}일임을 드러냈습니다 — 이 진짜 주기 위에서 판별했습니다.`
+  return `주기 신호 탐색기(BLS)는 ${report.bls_period.toFixed(3)}일 주기를 찾았지만, 반복되는 모양을 확인해 보니 실제 주기는 그 ${rel}인 ${report.period.toFixed(3)}일이었습니다. 아래 검사는 이 주기로 했습니다.`
 }
 
 // Nail 4 — a wide sky is seen shallowly. TESS watches ~27 days per sector, so the
@@ -112,7 +112,7 @@ const ID_LABEL: Record<VettingReport['mission'], string> = { kepler: 'KIC', tess
 function Footprint({ report }: Props) {
   const idLabel = ID_LABEL[report.mission] ?? 'KIC'
   const cells: { label: string; value: string }[] = [
-    { label: '관측선', value: `${report.baseline_days.toFixed(1)}일` },
+    { label: '관측 기간', value: `${report.baseline_days.toFixed(1)}일` },
     // an actual count of transits with data, so no "~" hedge — a long baseline with
     // sparse coverage (TESS revisits) shows the few transits we really saw.
     { label: '실제 통과', value: `${report.transit_count}회` },
@@ -123,7 +123,7 @@ function Footprint({ report }: Props) {
   return (
     <div className="mb-4 rounded border border-cosmos-subtle bg-cosmos-surface p-3">
       <p className="font-mono text-xs tracking-widest text-cosmos-muted">
-        얼마나 보았나 — {report.mission.toUpperCase()}
+        관측한 양 · {report.mission.toUpperCase()}
       </p>
       <dl className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
         {cells.map((c) => (
@@ -135,13 +135,13 @@ function Footprint({ report }: Props) {
       </dl>
       {report.provisional && (
         <p className="mt-2 text-xs text-amber-300/90">
-          관측선이 짧아 통과를 몇 번밖에 보지 못했습니다 — 홀·짝과 반대편 검사가 무뎌질 수 있어,
-          강한 신호라도 <span className="font-semibold">잠정(provisional)</span>으로 낮춰 표시합니다.
-          판정 자체는 그대로입니다.
+          관측 기간이 짧아 통과를 몇 번밖에 보지 못했습니다. 홀·짝 검사와 반대편 검사가 덜 정확할 수 있어서,
+          강한 신호라도 <span className="font-semibold">잠정(provisional)</span>으로 표시합니다. 검사 결과는
+          바뀌지 않습니다.
         </p>
       )}
       <p className="mt-1 font-mono text-[10px] text-cosmos-subtle">
-        얕게 본 하늘일수록 확신은 겸손해야 합니다 (nail 4) · {idLabel} {report.kic_id}
+        관측한 기간이 짧을수록 판정도 덜 확실합니다 · {idLabel} {report.kic_id}
       </p>
     </div>
   )
@@ -156,28 +156,26 @@ function InsignificantCard({ report }: Props) {
   return (
     <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
       <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-        VETTING — {idLabel} {report.kic_id}
+        검사 결과 · {idLabel} {report.kic_id}
       </p>
       <p className="mb-1 text-lg font-semibold text-cosmos-text">
-        먼저 물었습니다 — 이게 진짜 검출인가?
+        잡음과 구별되는 신호가 아닙니다
       </p>
       <p className="mb-4 text-sm text-cosmos-muted">
-        {report.period.toFixed(3)}일 주기 신호를 네 관문에 올리기 전에, 애초에 실재하는
-        검출인지부터 확인합니다. 모양을 심문하는 건 그다음입니다.
+        {report.period.toFixed(3)}일 주기 신호입니다. 네 검사를 하기 전에, 이 신호가 잡음과
+        구별되는지 먼저 확인합니다.
       </p>
 
       <Footprint report={report} />
 
       <div className="rounded-lg border border-cosmos-border bg-cosmos-bg p-4">
         <span className="inline-block rounded border border-cosmos-subtle bg-cosmos-bg px-2 py-0.5 font-mono text-xs tracking-widest text-cosmos-muted">
-          NO DETECTION
+          검출 아님
         </span>
         <p className="mt-2 text-sm text-cosmos-text">
-          트랜짓마다 깊이가 제각각이라 — 진짜 행성은 매번 똑같이 어두워집니다 — 이 봉우리는
-          광도곡선의 잡음 바닥과 구별되지 않았습니다
-          {sig != null && ` (트랜짓 사이 신호 세기 = 잡음의 ${sig.toFixed(1)}배)`}. 감식할 지문이 아니라
-          번진 얼룩이었습니다. 그래서 네 관문은 돌리지 않았습니다 — 없는 신호를 판별할
-          수는 없으니까요. 실패가 아니라 정직한 결과입니다.
+          진짜 행성이라면 지나갈 때마다 비슷하게 어두워집니다. 이 신호는 매번 깊이가 달라서 잡음과
+          구별되지 않았습니다
+          {sig != null && ` (신호 세기는 잡음의 ${sig.toFixed(1)}배)`}. 그래서 네 검사는 하지 않았습니다.
         </p>
       </div>
     </div>
@@ -194,13 +192,13 @@ export default function VettingReportCard({ report }: Props) {
   return (
     <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
       <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-        VETTING — {ID_LABEL[report.mission] ?? 'KIC'} {report.kic_id}
+        검사 결과 · {ID_LABEL[report.mission] ?? 'KIC'} {report.kic_id}
       </p>
       <p className="mb-1 text-lg font-semibold text-cosmos-text">
-        이 신호를 네 가지로 심문했습니다
+        네 가지 검사 결과
       </p>
       <p className="mb-4 text-sm text-cosmos-muted">
-        {report.period.toFixed(3)}일 주기 신호가 행성다운지, 아니면 쌍성·노이즈인지 하나씩 확인합니다.
+        {report.period.toFixed(3)}일 주기 신호가 행성인지, 아니면 쌍성이나 잡음인지 하나씩 확인했습니다.
         {' '}
         {report.passed_count}/{report.total} 통과.
       </p>
@@ -246,7 +244,7 @@ export default function VettingReportCard({ report }: Props) {
                   </span>
                   {!check.passed && check.hard && (
                     <span className="rounded border border-amber-400/40 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] tracking-widest text-amber-300">
-                      HARD
+                      결정적
                     </span>
                   )}
                 </div>
@@ -264,11 +262,11 @@ export default function VettingReportCard({ report }: Props) {
         <span
           className={`inline-block rounded border px-2 py-0.5 font-mono text-xs tracking-widest ${trust.badge}`}
         >
-          {report.provisional ? `PROVISIONAL · ${trust.label}` : trust.label}
+          {report.provisional ? `잠정 · ${trust.label}` : trust.label}
         </span>
         <p className="mt-2 text-sm text-cosmos-text">
           {report.provisional
-            ? '네 검사를 모두 통과했지만, 관측선이 짧아 통과를 몇 번밖에 보지 못했습니다 — 신뢰할 만한 잠정 후보입니다. 더 긴 관측이 이 확신을 굳혀줄 것입니다.'
+            ? '네 검사를 모두 통과했지만, 관측 기간이 짧아 통과를 몇 번밖에 보지 못했습니다. 그래서 잠정 후보입니다. 더 오래 관측하면 더 확실해집니다.'
             : trust.line}
         </p>
       </div>
