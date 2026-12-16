@@ -94,6 +94,10 @@ describe('followCamera', () => {
   })
 
   it('keeps real objects in sight over the poles, without whipping round', () => {
+    // Tallied, then checked once: an expect per frame took most of the 5 s limit on a busy machine.
+    let frames = 0
+    let hidden = 0
+    let fastest = 0 // degrees per second
     for (const speed of SPEEDS.filter((s) => s > 0 && canFollow(s))) {
       for (const d of data.items.filter((_, i) => i % 20 === 0)) {
         let camera = start
@@ -101,13 +105,17 @@ describe('followCamera', () => {
           const p = toScene(orbitPosition(d, t * speed))
           const next = followCamera(camera, p, 1 / 30)
           if (t > 3) {
-            expect(isBehindEarth(next, p)).toBe(false)
-            expect(angle(camera, next) * DEG * 30).toBeLessThan(75) // degrees per second
+            frames++
+            if (isBehindEarth(next, p)) hidden++
+            fastest = Math.max(fastest, angle(camera, next) * DEG * 30) // a NaN stays NaN and fails
           }
           camera = next
         }
       }
     }
+    expect(frames).toBeGreaterThan(1000)
+    expect(hidden).toBe(0)
+    expect(fastest).toBeLessThan(75)
   })
 })
 
