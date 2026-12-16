@@ -32,20 +32,20 @@ export default function FirstLook({ star }: Props) {
     <Reveal>
       <div className="flex flex-col gap-3 rounded-lg border border-cosmos-nebula bg-cosmos-elevated p-5">
         <span className="font-mono text-xs tracking-widest text-cosmos-nebula">
-          첫 판별 · FIRST VET
+          고른 별
         </span>
         <p className="font-mono text-lg text-cosmos-text">TIC {star.tic}</p>
         {facts.length > 0 && (
           <p className="text-sm text-cosmos-muted">{facts.join(' · ')}</p>
         )}
         <p className="text-sm text-cosmos-text">
-          이 별은 아직 어떤 행성 카탈로그(TOI)에도 오르지 않았습니다.
+          이 별은 아직 행성 후보 목록(TOI)에 없습니다.
           {d != null && (
             <>
-              {' '}가장 최근 TESS 관측은 <span className="text-cosmos-nebula">{d}일 전</span>.
+              {' '}TESS가 가장 최근에 관측한 때는 <span className="text-cosmos-nebula">{d}일 전</span>입니다.
             </>
           )}{' '}
-          직접 판별해, 당신이 처음으로 후보에 올릴 수 있습니다.
+          신호가 검사를 모두 통과하면 새 후보가 될 수 있습니다.
         </p>
       </div>
     </Reveal>

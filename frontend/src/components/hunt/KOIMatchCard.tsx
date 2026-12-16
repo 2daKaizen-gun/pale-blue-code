@@ -10,8 +10,8 @@ interface Props {
 // matched harmonic is not 1:1, explain why the catalog and BLS periods differ.
 function harmonicNote(harmonic: number): string | null {
   if (Math.abs(harmonic - 1) < 1e-6) return null
-  if (harmonic > 1) return `BLS 봉우리는 카탈로그 주기의 ${Math.round(harmonic)}배 되는 허상 주기`
-  return `BLS 봉우리는 카탈로그 주기의 1/${Math.round(1 / harmonic)} 되는 허상 주기`
+  if (harmonic > 1) return `BLS 봉우리는 카탈로그 주기의 ${Math.round(harmonic)}배로 잡힌 가짜 주기입니다`
+  return `BLS 봉우리는 카탈로그 주기의 1/${Math.round(1 / harmonic)}로 잡힌 가짜 주기입니다`
 }
 
 const DISPOSITION_STYLE: Record<string, { badge: string; label: string }> = {
@@ -34,14 +34,14 @@ export default function KOIMatchCard({ kicId, period, matches }: Props) {
     return (
       <div className="rounded-lg border border-purple-500/50 bg-purple-500/10 p-5">
         <span className="inline-block rounded border border-purple-400/50 bg-purple-500/10 px-2 py-0.5 font-mono text-xs tracking-widest text-purple-300">
-KOI 카탈로그에 없음
+          카탈로그에 없음
         </span>
         <p className="mt-3 text-lg font-semibold text-cosmos-text">
           이 신호는 KOI 카탈로그에 없습니다
         </p>
         <p className="mt-1 text-sm text-cosmos-muted">
-          {period.toFixed(3)}일 주기 신호가 NASA KOI 카탈로그에 등록되어 있지 않습니다 — 아직
-          아무도 기록하지 않은 후보일 수 있습니다. 후속 분석으로 행성·쌍성·노이즈를 가려야 합니다.
+          {period.toFixed(3)}일 주기 신호가 NASA KOI 카탈로그에 없습니다. 아직 기록되지 않은 후보일 수
+          있지만, 행성인지 쌍성이나 잡음인지는 더 분석해야 알 수 있습니다.
         </p>
       </div>
     )
@@ -49,13 +49,13 @@ KOI 카탈로그에 없음
 
   const hasConfirmed = matches.some((m) => m.disposition === 'CONFIRMED')
   const headline = hasConfirmed
-    ? '이미 확인된 행성입니다 — 우리 알고리즘도 동일하게 찾았습니다'
+    ? '이미 확인된 행성입니다. 여기서도 같은 신호를 찾았습니다'
     : '아직 확인되지 않은 행성 후보와 일치합니다'
 
   return (
     <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
       <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-        KOI 대조 — KIC {kicId}
+        KOI 카탈로그와 비교 · KIC {kicId}
       </p>
       <p className="mb-4 text-lg font-semibold text-cosmos-text">{headline}</p>
       <ul className="flex flex-col gap-3">

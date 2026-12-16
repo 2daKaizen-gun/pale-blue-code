@@ -113,17 +113,17 @@ export default function HuntPage() {
     const kic = Number(manualKic.trim())
     if (!Number.isInteger(kic) || kic <= 0) {
       setSelectedKic(-1)
-      setError('유효한 KIC 번호를 입력하세요 (예: 11442793)')
+      setError('KIC 번호를 숫자로 입력하세요 (예: 11442793)')
       return
     }
     runHunt(kic)
   }
 
   const loadingMessage = lcLoading
-    ? '케플러 광도곡선 수신 중…'
+    ? '케플러 광도곡선을 받는 중…'
     : blsLoading
-      ? '65,000개 밝기 측정값에서 반복 신호 탐색 중…'
-      : 'NASA KOI 카탈로그와 대조 중…'
+      ? '65,000개 밝기 측정값에서 반복 신호를 찾는 중…'
+      : 'NASA KOI 카탈로그와 비교하는 중…'
 
   return (
     <div className="flex flex-col gap-6">
@@ -131,8 +131,8 @@ export default function HuntPage() {
         <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">PHASE 08</p>
         <h1 className="mb-1 text-3xl font-semibold text-cosmos-text">Hunt</h1>
         <p className="text-sm text-cosmos-muted">
-          케플러 데이터에서 아직 확인되지 않은 신호를 찾는다 — 별을 고르고, 주기 신호 탐색기(BLS)를
-          겨냥하고, KOI 카탈로그와 대조한다
+          케플러 데이터에서 반복되는 신호를 찾는 방법을 연습합니다. 별을 고르면 주기 신호 탐색기(BLS)로
+          신호를 찾고, 결과를 KOI 카탈로그와 비교합니다.
         </p>
       </header>
 
@@ -140,16 +140,15 @@ export default function HuntPage() {
         <>
           <div className="rounded-lg border border-cosmos-border bg-cosmos-surface p-4">
             <p className="font-mono text-xs tracking-widest text-cosmos-muted">
-시연 표적 — 알려진 사례
+              연습용 별
             </p>
             <p className="mt-1 text-sm text-cosmos-muted">
-              아래 별들은 이미 카탈로그에 등록된 <span className="text-cosmos-text">알려진 KOI</span>입니다 —
-              발견이 아니라 판별기를 배우기 위한 시연용. 직접 판정해보고 NASA 결론과 대조해보세요.
-              아무도 기록하지 않은 별을 실제로 사냥하는 단독 탐색은{' '}
+              이미 카탈로그에 있는 <span className="text-cosmos-text">알려진 KOI</span>입니다. 직접 판정해 보고
+              NASA의 결론과 비교해 보세요. 카탈로그에 없는 별을 찾아보려면{' '}
               <Link to="/hunt/frontier" className="text-cosmos-nebula hover:text-cosmos-text">
-                Frontier(9-B)
+                Frontier
               </Link>
-              에서 열립니다.
+              로 가세요.
             </p>
           </div>
 
@@ -161,9 +160,9 @@ export default function HuntPage() {
 
           <div className="flex flex-col gap-2 rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
             <p className="font-mono text-xs tracking-widest text-cosmos-muted">
-고급 — 자유 탐색
+              번호로 찾기
             </p>
-            <p className="text-sm text-cosmos-muted">KIC 번호를 직접 입력해 임의의 케플러 별을 사냥하세요.</p>
+            <p className="text-sm text-cosmos-muted">KIC 번호를 입력하면 케플러가 관측한 다른 별도 살펴볼 수 있습니다.</p>
             <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
                 value={manualKic}
@@ -177,7 +176,7 @@ export default function HuntPage() {
                 disabled={!manualKic.trim()}
                 className="w-full rounded-lg border border-cosmos-nebula bg-cosmos-elevated px-4 py-2 font-mono text-sm text-cosmos-nebula transition-colors hover:bg-cosmos-nebula hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
               >
-                사냥
+                찾기
               </button>
             </div>
           </div>
@@ -189,7 +188,7 @@ export default function HuntPage() {
             disabled={busy}
             className="self-start font-mono text-xs text-cosmos-nebula transition-colors hover:text-cosmos-text disabled:cursor-not-allowed disabled:opacity-40"
           >
-            ← 타깃 목록으로
+            ← 별 목록으로
           </button>
 
           {busy && (
@@ -197,7 +196,7 @@ export default function HuntPage() {
               <Spinner />
               <p className="font-mono text-xs text-cosmos-muted">{loadingMessage}</p>
               <p className="font-mono text-xs text-cosmos-muted opacity-60">
-                최초 실행 시 최대 90초 소요됩니다
+                처음에는 최대 90초 걸립니다
               </p>
             </div>
           )}
@@ -221,13 +220,13 @@ export default function HuntPage() {
                 <div className="flex items-center gap-3 rounded-lg border border-cosmos-border bg-cosmos-elevated p-5">
                   <Spinner />
                   <p className="font-mono text-xs text-cosmos-muted">
-                    네 관문으로 신호를 심문하는 중…
+                    네 가지 검사를 하는 중…
                   </p>
                 </div>
               )}
               {vetError && (
                 <div className="rounded-lg border border-cosmos-border bg-cosmos-elevated p-5 font-mono text-xs text-cosmos-muted">
-                  판별을 실행하지 못했습니다: {vetError}
+                  검사하지 못했습니다: {vetError}
                 </div>
               )}
               {vetReport && (

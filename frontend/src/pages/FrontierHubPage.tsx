@@ -27,20 +27,20 @@ const PRIOR_STEPS: PriorStep[] = [
   {
     to: '/hunt/frontier/kepler',
     emoji: '🔭',
-    title: '반복 신호 사냥 — Kepler',
-    body: '한 조각 하늘을 4년간 응시한 데이터. 여러 번 반복되는 통과를 찾습니다 — 기계가 이미 잘 하는 일이지만, 판별기가 가장 날카롭게 서는 하늘입니다.',
+    title: '반복 신호 찾기: Kepler',
+    body: '하늘의 한 구역을 4년 동안 관측한 데이터입니다. 여러 번 반복되는 통과를 찾습니다. 관측 기간이 길어서 검사가 가장 정확합니다.',
   },
   {
     to: '/hunt/frontier/tess',
     emoji: '🛰️',
-    title: '반복 신호 사냥 — TESS',
-    body: '거의 온 하늘을 얕게 훑은 데이터. 한 구역을 겨우 27일 봐서 통과 횟수가 적고, 그래서 강한 신호도 근거가 얇으면 “잠정”으로 정직하게 낮춥니다.',
+    title: '반복 신호 찾기: TESS',
+    body: '하늘 거의 전체를 관측한 데이터입니다. 한 구역을 27일만 봐서 통과 횟수가 적기 때문에, 강한 신호도 통과가 몇 번뿐이면 “잠정”으로 표시합니다.',
   },
   {
     to: '/hunt',
     emoji: '📖',
     title: '알려진 예제로 배우기',
-    body: '이미 카탈로그에 오른 별로 판별기를 연습하는 시연용. 발견이 아니라, 위 사냥이 무엇을 어떻게 판정하는지 배우는 곳입니다.',
+    body: '이미 카탈로그에 있는 별로 검사 방법을 연습합니다. 새로운 발견이 아니라, 신호를 어떻게 판정하는지 배우는 곳입니다.',
   },
 ]
 
@@ -59,9 +59,9 @@ export default function FrontierHubPage() {
           <span className="flex items-center gap-3">
             <span className="text-xl" aria-hidden>🎯</span>
             <span>
-              <span className="text-sm font-semibold text-cosmos-text">왜 이 별들을 봤나</span>
+              <span className="text-sm font-semibold text-cosmos-text">이 별들을 고른 이유</span>
               <span className="ml-2 font-mono text-[11px] text-cosmos-muted">
-                풀에서 행성 크기 표적을 먼저 가려냅니다 →
+                작은 별일수록 작은 행성까지 볼 수 있습니다 →
               </span>
             </span>
           </span>
@@ -72,12 +72,12 @@ export default function FrontierHubPage() {
       <section className="flex flex-col gap-4 border-t border-cosmos-border pt-8">
         <div>
           <p className="mb-1 font-mono text-xs tracking-widest text-cosmos-muted">
-            여기까지 온 길
+            다른 방법으로 찾기
           </p>
           <p className="max-w-2xl text-sm text-cosmos-muted">
-            위 사냥은 갑자기 나오지 않았습니다. 먼저 <strong className="text-cosmos-text">반복되는</strong>{' '}
-            신호를 사냥하며 판별기를 벼렸고 — 그건 기계가 이미 잘 하는 일이었습니다 — 그다음에야
-            기계가 눈먼 <strong className="text-cosmos-text">한 번의</strong> 통과로 옮겨왔습니다.
+            처음에는 <strong className="text-cosmos-text">여러 번 반복되는</strong> 신호를 찾으면서 검사
+            방법을 만들었습니다. 이런 신호는 자동 탐색이 이미 잘 찾기 때문에, 그다음에는 위처럼{' '}
+            <strong className="text-cosmos-text">한 번뿐인</strong> 통과를 찾기 시작했습니다.
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
