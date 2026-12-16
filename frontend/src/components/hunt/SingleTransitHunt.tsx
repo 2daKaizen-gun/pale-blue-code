@@ -14,6 +14,7 @@ import EarthSizeDossier from './EarthSizeDossier'
 import {
   CHECK_COUNT,
   DISCRIMINATOR_LABEL,
+  DISCRIMINATOR_SHORT,
   DISPOSITION_ORDER,
   jupiterRadiusLabel,
   STAR_VERDICT,
@@ -124,15 +125,15 @@ function StarRow({ e }: { e: MonotransitLedgerEntry }) {
         <div className="mb-3 ml-1 border-l-2 border-cosmos-nebula/40 pl-4">
           <dl className="mb-2 flex flex-wrap gap-x-6 gap-y-1">
             <EvidenceStat label="크기 판정" value={SIZE_CLASS_CHIP[size]} />
-            <EvidenceStat label="검출 시 최소" value={minR} />
+            <EvidenceStat label="볼 수 있는 최소 크기" value={minR} />
             <EvidenceStat label="유의성" value={sig} />
-            <EvidenceStat label="검출 바닥" value={floorPct} />
-            <EvidenceStat label="밝기 꺼짐 횟수" value={String(e.n_events)} />
+            <EvidenceStat label="볼 수 있는 최소 깊이" value={floorPct} />
+            <EvidenceStat label="어두워진 횟수" value={String(e.n_events)} />
           </dl>
           <p className="text-xs text-cosmos-subtle">{SIZE_CLASS_GLOSS[size]}</p>
           {e.failed.length > 0 && (
             <p className="mt-1 text-xs text-cosmos-subtle">
-              걸린 판별: {e.failed.map((f) => DISCRIMINATOR_LABEL[f] ?? f).join(', ')}
+              걸린 검사: {e.failed.map((f) => DISCRIMINATOR_LABEL[f] ?? f).join(', ')}
             </p>
           )}
           {searched && (
@@ -142,11 +143,11 @@ function StarRow({ e }: { e: MonotransitLedgerEntry }) {
                   onClick={loadCurve}
                   className="font-mono text-[11px] text-cosmos-nebula hover:text-cosmos-text"
                 >
-                  {curveState === 'error' ? '광곡선 불러오기 실패 — 다시 시도 →' : '광곡선 보기 →'}
+                  {curveState === 'error' ? '불러오지 못했습니다. 다시 시도 →' : '광도곡선 보기 →'}
                 </button>
               )}
               {curveState === 'loading' && (
-                <p className="font-mono text-[11px] text-cosmos-subtle">광곡선 불러오는 중…</p>
+                <p className="font-mono text-[11px] text-cosmos-subtle">광도곡선을 불러오는 중…</p>
               )}
               {curve && (
                 <div className="mt-1 rounded border border-cosmos-border bg-cosmos-surface p-2">
@@ -197,7 +198,7 @@ function SurvivorCard({ s }: { s: MonotransitSurvivor }) {
         </span>
       </div>
       <p className="mb-3 text-sm text-emerald-300/80">
-        유의성과 검사 {CHECK_COUNT}개를 모두 통과했습니다 — 사람이 직접 볼 가치가 있는 후보입니다.
+        잡음보다 뚜렷하고 검사 {CHECK_COUNT}개도 모두 통과했습니다. 사람이 직접 볼 가치가 있는 후보입니다.
       </p>
       <dl className="mb-3 flex flex-wrap gap-x-6 gap-y-1">
         <Stat label="깊이" value={`${(s.depth * 100).toFixed(3)}%`} />
@@ -215,18 +216,19 @@ function SurvivorCard({ s }: { s: MonotransitSurvivor }) {
       {followUpBrief && (
         <div className="mb-3 rounded border border-cosmos-border bg-cosmos-surface p-3">
           <p className="mb-1 font-mono text-[10px] tracking-widest text-cosmos-subtle">
-            후속확인 브리핑 — 관측자 프레임
+            후속 관측용 정보
           </p>
           <p className="text-xs text-cosmos-subtle">{followUpBrief}</p>
         </div>
       )}
+      <p className="mb-1.5 text-xs text-cosmos-subtle">통과한 검사</p>
       <ul className="flex flex-wrap gap-2">
         {s.checks.map((c) => (
           <li
             key={c.name}
             className="rounded border border-cosmos-border px-2 py-0.5 font-mono text-[11px] text-emerald-300/90"
           >
-            {DISCRIMINATOR_LABEL[c.name]?.split(' ')[0] ?? c.name} ✓
+            {DISCRIMINATOR_SHORT[c.name] ?? c.name} ✓
           </li>
         ))}
       </ul>
@@ -246,9 +248,9 @@ function Stat({ label, value }: { label: string; value: string }) {
 // The three-step "how it works", for a first-time reader — plain language, no jargon.
 function HowItWorks() {
   const steps = [
-    ['①', '진짜 별빛을 받아옵니다', '우주망원경 TESS가 실제로 찍은 밝기 곡선.'],
-    ['②', '딱 한 번의 그림자를 찾습니다', '행성이 별 앞을 스칠 때 잠깐 어두워지는 그 한 번.'],
-    ['③', '착시를 걸러냅니다', `계기 잡음·별 자체의 깜빡임을 검사 ${CHECK_COUNT}개로 솎아냅니다.`],
+    ['①', '별의 밝기 기록을 받습니다', '우주망원경 TESS가 실제로 관측한 자료입니다.'],
+    ['②', '한 번 어두워진 곳을 찾습니다', '행성이 별 앞을 지나가면 별빛이 잠깐 어두워집니다.'],
+    ['③', '가짜 신호를 걸러냅니다', `장비 잡음이나 별 자체의 밝기 변화를 검사 ${CHECK_COUNT}개로 걸러냅니다.`],
   ]
   return (
     <div className="grid gap-3 sm:grid-cols-3">
@@ -273,7 +275,7 @@ type PoolFilter = 'searched' | 'targets' | 'all'
 const FILTER_LABEL: Record<PoolFilter, string> = {
   searched: '살펴본 별',
   targets: '행성 크기 표적',
-  all: '전체 풀',
+  all: '전체',
 }
 
 function matchesFilter(e: MonotransitLedgerEntry, f: PoolFilter): boolean {
@@ -327,30 +329,28 @@ export default function SingleTransitHunt() {
             <span aria-hidden>🛰️</span> 기계가 놓친 행성 찾기
           </h1>
           <p className="max-w-2xl text-sm text-cosmos-muted">
-            자동 탐색 소프트웨어는 행성이 별 앞을 <em>여러 번 반복</em>해서 지나가야 알아챕니다.
-            수백 일에 딱 한 번 스쳐 지나가는 먼 행성은 그래서 버려집니다. 우리는 바로 그
-            <strong className="text-cosmos-text"> 한 번의 그림자</strong>
-            <span className="text-cosmos-subtle">(천문학에서는 별 앞을 지나며 잠깐 어두워지는 이 현상을
-            ‘트랜짓’이라 부릅니다)</span>를 찾습니다 — 기계가 눈먼 자리를요.
+            행성이 별 앞을 지나가면 별빛이 잠깐 어두워집니다. 이것을 트랜짓이라고 합니다. 자동 탐색은
+            이 일이 <em>여러 번 반복</em>돼야 알아채기 때문에, 수백 일에 한 번 지나가는 먼 행성은 놓치기
+            쉽습니다. 여기서는 <strong className="text-cosmos-text">한 번뿐인 트랜짓</strong>을 찾습니다.
           </p>
         </div>
         <HowItWorks />
         <p className="max-w-2xl text-xs text-cosmos-subtle">
-          살아남은 걸 <strong className="text-cosmos-muted">후보</strong>라고 부릅니다 — “행성을
-          찾았다”가 <em>아니라</em>, “사람이 더 볼 가치가 있다”는 뜻입니다. 대부분의 별은 조용하고,
-          그 조용함이 진짜 발견이 서 있을 바닥입니다.
+          끝까지 남은 신호를 <strong className="text-cosmos-muted">후보</strong>라고 부릅니다. 행성을
+          찾았다는 뜻이 아니라, 사람이 더 볼 가치가 있다는 뜻입니다. 대부분의 별에서는 아무 신호도 나오지
+          않습니다.
         </p>
       </header>
 
       {loading && (
         <div className="flex items-center gap-3 text-sm text-cosmos-muted">
-          <Spinner /> 별들을 하나씩 살펴보는 중… (받아둔 별빛만, 조금 걸릴 수 있어요)
+          <Spinner /> 별을 하나씩 살펴보는 중입니다. 조금 걸릴 수 있습니다.
         </div>
       )}
 
       {error && (
         <div className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-4 text-sm text-amber-200">
-          <p className="mb-2">사냥을 실행하지 못했습니다 — {error}</p>
+          <p className="mb-2">별을 살펴보지 못했습니다: {error}</p>
           <button onClick={run} className="font-mono text-xs text-cosmos-nebula hover:text-cosmos-text">
             다시 시도 →
           </button>
@@ -361,20 +361,20 @@ export default function SingleTransitHunt() {
         <>
           <p className="text-lg text-cosmos-text">
             {data.searched === 0 ? (
-              '아직 살펴본 별이 없습니다 — 먼저 별의 빛을 받아오세요.'
+              '아직 살펴본 별이 없습니다. 먼저 관측 자료를 받아 주세요.'
             ) : (
               <>
-                진짜 별 {data.searched}개를 살펴봤습니다.{' '}
+                별 {data.searched}개를 살펴봤습니다.{' '}
                 {survivors.length > 0
-                  ? `봐야 할 후보 ${survivors.length}개.`
-                  : '봐야 할 후보는 아직 없습니다 — 모두 조용합니다.'}
+                  ? `더 봐야 할 후보는 ${survivors.length}개입니다.`
+                  : '남은 후보는 아직 없습니다.'}
               </>
             )}
           </p>
 
           {survivors.length > 0 && (
             <section className="flex flex-col gap-3">
-              <h2 className="text-sm font-semibold text-emerald-300/90">★ 봐야 할 후보</h2>
+              <h2 className="text-sm font-semibold text-emerald-300/90">★ 더 봐야 할 후보</h2>
               {survivors.map((s) => (
                 <SurvivorCard key={`${s.planet_name}-${s.t0}`} s={s} />
               ))}
@@ -387,12 +387,12 @@ export default function SingleTransitHunt() {
           {ledger.length > 0 && (
             <section>
               <h2 className="mb-1 text-sm font-semibold text-cosmos-text">
-                하나의 풀 — 별마다 크기와 판정, 한 문장
+                별 하나씩 보기
               </h2>
               <p className="mb-3 text-xs text-cosmos-subtle">
-                별 하나에 두 개의 딱지: <strong className="text-cosmos-muted">크기</strong>(밝기 꺼짐이
-                검출되면 행성일 수 있나) 와 <strong className="text-cosmos-muted">판정</strong>(실제로
-                무엇이 나왔나). 행을 누르면 그 근거가 펼쳐집니다.
+                별마다 <strong className="text-cosmos-muted">판정</strong>(무엇이 나왔나)과{' '}
+                <strong className="text-cosmos-muted">크기</strong>(신호가 나오면 행성일 수 있나)를
+                표시했습니다. 누르면 근거가 나옵니다.
               </p>
               <div className="mb-3 flex flex-wrap gap-2">
                 {(['searched', 'targets', 'all'] as PoolFilter[]).map((f) => (
@@ -422,8 +422,7 @@ export default function SingleTransitHunt() {
               )}
               {filter !== 'all' && (
                 <p className="mt-2 text-xs text-cosmos-subtle">
-                  “전체 풀”에는 아직 빛을 받아오지 않은 별도 있습니다 — 도구는 보지 않은 곳을 봤다고
-                  말하지 않습니다.
+                  “전체”에는 관측 자료를 아직 받지 않아서 살펴보지 않은 별도 들어 있습니다.
                 </p>
               )}
             </section>

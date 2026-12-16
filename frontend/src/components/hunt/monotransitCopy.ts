@@ -25,11 +25,11 @@ export const DISPOSITION_ORDER: HuntDisposition[] = [
 
 export const DISPOSITION_LABEL: Record<HuntDisposition, string> = {
   candidate: '단일 트랜짓 후보',
-  rejected: '판별자에서 탈락',
+  rejected: '검사에서 걸러짐',
   held: '판단 보류',
   insignificant: '유의성 미달',
-  no_event: '밝기 꺼짐 없음',
-  not_fetched: '미수집',
+  no_event: '신호 없음',
+  not_fetched: '아직 안 봄',
 }
 
 // The lone-event discriminators, in plain language for a rejection card.
@@ -37,11 +37,20 @@ export const DISPOSITION_LABEL: Record<HuntDisposition, string> = {
 // gave the event away without a glossary — "세그먼트/램프/플레어" are named by what they look like,
 // the technical word kept in parentheses only where it still carries meaning.
 export const DISCRIMINATOR_LABEL: Record<string, string> = {
-  edge: '관측 구간 이음새 (망원경 잡티가 잘 끼는 자리)',
-  coherence: '한 점에 몰린 밝기 꺼짐 (뾰족한 스파이크)',
-  flare: '옆이 갑자기 밝아짐 (별의 폭발, 플레어)',
+  edge: '관측 구간의 경계 (장비 잡음이 잘 생기는 곳)',
+  coherence: '한 점에서만 어두워짐 (뾰족한 스파이크)',
+  flare: '바로 옆이 갑자기 밝아짐 (별의 폭발, 플레어)',
   symmetry: '한쪽으로 기울어진 모양 (비대칭)',
-  baseline: '양옆 밝기가 어긋남 (기울기·계단 위에 얹힘)',
+  baseline: '앞뒤 밝기가 다름 (기울기나 계단 모양)',
+}
+
+/** The same checks for a chip or a chart note, where the full phrase does not fit. */
+export const DISCRIMINATOR_SHORT: Record<string, string> = {
+  edge: '구간 경계',
+  coherence: '스파이크',
+  flare: '플레어',
+  symmetry: '비대칭',
+  baseline: '앞뒤 밝기',
 }
 
 /** How many checks a lone event has to pass. Counted, so no sentence falls behind the list again. */
@@ -104,21 +113,21 @@ export function starVerdictSentence(entry: MonotransitLedgerEntry): string {
   const floor = floorPct(entry.depth_floor)
   switch (entry.disposition) {
     case 'candidate':
-      return `유의성과 검사 ${CHECK_COUNT}개를 모두 통과한 단일 트랜짓 후보 — 사람이 직접 볼 가치가 있습니다.`
+      return `잡음보다 뚜렷하고 검사 ${CHECK_COUNT}개도 모두 통과한 단일 트랜짓 후보입니다. 사람이 직접 볼 가치가 있습니다.`
     case 'rejected': {
       const reasons = entry.failed.map((f) => DISCRIMINATOR_LABEL[f] ?? f).join(', ')
-      return `밝기가 잠깐 꺼졌지만 ${reasons || '판별에서 걸려'} — 행성이 아니라 계기·항성 신호로 판정했습니다.`
+      return `잠깐 어두워졌지만 검사에서 걸렸습니다${reasons && `: ${reasons}`}. 행성이 아니라 계기·항성 신호로 판정했습니다.`
     }
     case 'held':
-      return '밝기가 꺼졌지만 관측 구간이 짧아 유의성을 잴 수 없었습니다 — 정직하게 판단 보류.'
+      return '잠깐 어두워졌지만, 관측 구간이 짧아 잡음과 비교할 수 없었습니다. 판단을 보류했습니다.'
     case 'insignificant':
-      return '밝기가 살짝 꺼졌지만 유의성 문턱을 넘지 못했습니다 — 잡음 수준.'
+      return '살짝 어두워졌지만 잡음과 구별되지 않았습니다.'
     case 'no_event':
       return floor
-        ? `단일 트랜짓이 없습니다. 이 곡선은 ${floor}까지 볼 수 있었는데도 — 조용합니다.`
-        : '단일 트랜짓이 없습니다 — 조용합니다.'
+        ? `조용합니다. ${floor}만 어두워졌어도 알아챌 수 있는 곡선인데, 단일 트랜짓이 없었습니다.`
+        : '조용합니다. 단일 트랜짓이 없었습니다.'
     case 'not_fetched':
-      return '아직 빛을 받아오지 않았습니다 — 이 별은 보지 않았습니다.'
+      return '관측 자료를 아직 받지 않아서, 이 별은 보지 않았습니다.'
   }
 }
 
@@ -145,7 +154,7 @@ export function sensitivityFloor(ledger: MonotransitLedgerEntry[]): number | nul
  */
 export function sensitivityCaption(floor: number | null): string | null {
   if (floor == null) return null
-  return `이 곡선들의 잡음이 허용하는 검출 바닥은 약 ${(floor * 100).toFixed(2)}% 깊이입니다 — 이보다 얕은 단일 트랜짓은 유의성 문턱조차 넘지 못합니다.`
+  return `이 곡선들에서 볼 수 있는 가장 얕은 신호는 약 ${(floor * 100).toFixed(2)}%입니다. 이보다 얕은 단일 트랜짓은 잡음을 넘지 못합니다.`
 }
 
 // sub-11-6: the size verdict as a short chip label. plausible/too_big/unknown from the pool
@@ -198,9 +207,9 @@ export function formatPeriodDays(days: number): string {
 export function survivorPeriodNote(minPeriodDays: number | null): string | null {
   if (minPeriodDays == null || !Number.isFinite(minPeriodDays) || minPeriodDays <= 0) return null
   const p = formatPeriodDays(minPeriodDays)
-  const base = `이 한 번의 통과만으로도 궤도 주기는 최소 ${p}일 — 더 길 수는 있어도 짧을 수는 없는 하한입니다 (중심통과·원궤도 가정).`
+  const base = `한 번 지나간 모양으로 보면 궤도 주기는 최소 ${p}일입니다. 하한이라서 실제 주기는 더 길 수 있습니다 (별의 한가운데를 지나는 원 궤도로 가정).`
   if (minPeriodDays >= _LONG_PERIOD_DAYS) {
-    return `${base} 한 섹터 안에서 반복될 수 없는 긴 주기 — 기계가 접을 것이 없어 놓치는 자리입니다.`
+    return `${base} TESS가 한 구역을 보는 기간보다 긴 주기라서, 반복을 찾는 자동 검색은 놓치는 신호입니다.`
   }
   return base
 }
@@ -225,9 +234,9 @@ export function formatTempK(kelvin: number): string {
 export function survivorTempNote(maxEqTempK: number | null): string | null {
   if (maxEqTempK == null || !Number.isFinite(maxEqTempK) || maxEqTempK <= 0) return null
   const t = formatTempK(maxEqTempK)
-  const base = `가장 가까운 궤도에서도 평형온도는 많아야 약 ${t} K — 제로 알베도·최단 주기 가정의 상한이라, 더 멀거나 빛을 반사하면 더 차가워집니다.`
+  const base = `평형 온도는 많아야 약 ${t} K입니다. 가장 짧은 주기로 돌고 빛을 전혀 반사하지 않는다고 가정한 상한이라, 실제로는 더 차가울 수 있습니다.`
   if (maxEqTempK <= _TEMPERATE_MAX_K) {
-    return `${base} 가장 뜨거운 경우조차 온화한 범위 — 물어볼 가치가 있는 세계입니다.`
+    return `${base} 가장 뜨거운 경우에도 온화한 범위입니다.`
   }
   return base
 }
@@ -245,7 +254,7 @@ export function survivorTempNote(maxEqTempK: number | null): string | null {
  */
 export function survivorRecurrenceNote(earliestRecurrence: string | null): string | null {
   if (!earliestRecurrence) return null
-  return `두 번째 통과는 아무리 일러도 ${earliestRecurrence} 이후 — 관측 시각에 최소 주기를 더한 날로, 그 전에는 다시 스칠 수 없는 후속 관측 창의 앞 끝입니다 (t0는 TESS BTJD 기준). 진짜 주기는 더 길 수 있어 실제 재통과는 이보다 늦습니다.`
+  return `다음 통과는 아무리 일러도 ${earliestRecurrence} 이후입니다. 관측한 시각에 최소 주기를 더한 날로, 후속 관측을 시작할 수 있는 가장 이른 때입니다 (t0는 TESS BTJD 기준). 진짜 주기는 더 길 수 있어서 실제로는 이보다 늦습니다.`
 }
 
 // sub-11-11: the follow-up brief. A survivor's numbers translated into an observer's frame — the
@@ -278,8 +287,8 @@ export function survivorFollowUpBrief(
 ): string | null {
   if (epochBjdTdb == null || depthMmag == null) return null
   const hours = (durationDays * 24).toFixed(1)
-  const recur = earliestRecurrence ? ` 두 번째 통과는 아무리 일러도 ${earliestRecurrence} 이후.` : ''
-  return `후속확인용 브리핑 — 에포크 BJD_TDB ${formatEpochBjdTdb(epochBjdTdb)}, 깊이 ${formatMmag(depthMmag)} mmag(밀리등급), 지속 ${hours}시간.${recur} 관측자 프레임으로 옮긴 같은 숫자일 뿐 — 여전히 광도곡선 단일 트랜짓 후보(행성 아님)이고 주기·온도는 한쪽 경계입니다. 이대로 Planet Hunters·ExoFOP 후속확인에 넘길 수 있습니다.`
+  const recur = earliestRecurrence ? ` 다음 통과는 아무리 일러도 ${earliestRecurrence} 이후입니다.` : ''
+  return `기준 시각 BJD_TDB ${formatEpochBjdTdb(epochBjdTdb)}, 깊이 ${formatMmag(depthMmag)} mmag(밀리등급), 지속 ${hours}시간.${recur} 위와 같은 값을 관측자가 쓰는 단위로 바꾼 것입니다. 아직 광도곡선에서 찾은 단일 트랜짓 후보(행성 아님)이고, 주기와 온도는 한쪽 경계만 압니다. 이대로 Planet Hunters나 ExoFOP에 전달할 수 있습니다.`
 }
 
 /**
@@ -288,10 +297,10 @@ export function survivorFollowUpBrief(
  */
 export function huntHeadline(searched: number, survivorCount: number): string {
   if (survivorCount > 0) {
-    return `단일 트랜짓 후보 ${survivorCount}개 — 별 ${searched}개를 뒤진 끝에`
+    return `별 ${searched}개를 살펴봤고, 단일 트랜짓 후보 ${survivorCount}개가 남았습니다`
   }
   if (searched === 0) {
-    return '아직 뒤질 광곡선이 없습니다 — 먼저 별의 빛을 받아오세요'
+    return '살펴볼 광도곡선이 없습니다. 먼저 관측 자료를 받아 주세요'
   }
-  return `별 ${searched}개를 뒤졌고, 살아남은 후보는 없습니다 — 그게 정직한 결과입니다`
+  return `별 ${searched}개를 살펴봤고, 남은 후보는 없습니다`
 }

@@ -51,12 +51,12 @@ export function countCandidates(targets: MonotransitLedgerEntry[]): number {
  */
 export function dossierHeadline(nTargets: number, nCandidates: number): string {
   if (nTargets === 0) {
-    return '아직 지구크기 감도에 닿은 표적이 없습니다 — 더 조용한 별을 뒤져야 합니다'
+    return '아직 지구 크기까지 볼 수 있는 별이 없습니다. 빛이 더 고른 별을 찾아야 합니다'
   }
   if (nCandidates > 0) {
-    return `지구크기까지 볼 수 있는 별 ${nTargets}개 — 그중 살아남은 단일 트랜짓 후보 ${nCandidates}개`
+    return `지구 크기까지 볼 수 있는 별 ${nTargets}개, 그중 남은 단일 트랜짓 후보 ${nCandidates}개`
   }
-  return `지구크기까지 볼 수 있는 별 ${nTargets}개 — 살아남은 후보는 아직 없습니다`
+  return `지구 크기까지 볼 수 있는 별 ${nTargets}개, 남은 후보는 아직 없습니다`
 }
 
 /**
@@ -66,12 +66,12 @@ export function dossierHeadline(nTargets: number, nCandidates: number): string {
  */
 export function dossierCompletenessNote(nTargets: number, nCandidates: number): string | null {
   if (nTargets === 0 || nCandidates > 0) return null
-  return '이건 "발견"이 아니라 정직한 완전성 진술입니다 — 이 조용한 별들을 지구크기 감도로 훑었고, 단일 트랜짓 이벤트가 없었습니다. 감도는 실측했고(아래 각 별의 검출 바닥), 없다는 것도 결과입니다.'
+  return '지구 크기까지 볼 수 있는 별들을 살펴봤지만, 검사를 모두 통과한 신호는 없었습니다. 이 별들에 행성이 없다는 뜻은 아닙니다. 아래의 최소 깊이는 별마다 실제 곡선에서 잰 값입니다.'
 }
 
 /** The follow-up path — where an eventual survivor would go. Stated once, honestly. */
 export function dossierFollowUpNote(): string {
-  return '언젠가 후보가 살아남으면, 광도곡선만으로는 확정할 수 없습니다 — 지상 관측(측광·분광)이 필요합니다. 그 다리는 ExoFOP-TESS / TFOP이고, 우리 산출물은 그대로 넘길 수 있는 형태입니다.'
+  return '후보가 나오더라도 광도곡선만으로는 확정할 수 없고, 지상 망원경의 측광과 분광 관측이 필요합니다. 그때는 여기 있는 값을 그대로 ExoFOP-TESS / TFOP에 전달하면 됩니다.'
 }
 
 /** The smallest planet a curve could reveal, as a reading phrase — a minimum ("이상"), never "is". */
@@ -94,6 +94,6 @@ export function earthTargetLine(entry: MonotransitLedgerEntry): string {
   const reach = entry.min_planet_rearth != null ? reachLabel(entry.min_planet_rearth) : '크기 미상'
   const verdict = STAR_VERDICT[entry.disposition]
   const floor = floorLabel(entry.depth_floor)
-  const floorClause = floor ? ` · 검출 바닥 ${floor}` : ''
+  const floorClause = floor ? ` · 최소 깊이 ${floor}` : ''
   return `${reach}${floorClause} · ${verdict}`
 }

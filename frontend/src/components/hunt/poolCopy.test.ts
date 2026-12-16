@@ -27,8 +27,8 @@ describe('poolHeadline', () => {
 
   it('leads with "all planet-size" when the dwarf-selected pool has no giants', () => {
     const line = poolHeadline(summary({ plausible: 50, too_big: 0 }))
-    expect(line).toContain('전부가 행성 크기 표적')
-    expect(line).not.toContain('검출돼도 별') // no giants to name
+    expect(line).toContain('모두 행성 크기 표적')
+    expect(line).not.toContain('다른 별') // no giants to name
   })
 })
 

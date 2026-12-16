@@ -101,11 +101,12 @@ describe('huntHeadline', () => {
   it('states the empty-handed result as honest, not a failure, when nothing survived', () => {
     const line = huntHeadline(12, 0)
     expect(line).toContain('12')
-    expect(line).toContain('정직한 결과')
+    expect(line).toContain('남은 후보는 없습니다')
+    expect(line).not.toContain('실패')
   })
 
   it('tells the user to fetch light curves first when nothing was searched', () => {
-    expect(huntHeadline(0, 0)).toContain('빛을 받아오세요')
+    expect(huntHeadline(0, 0)).toContain('먼저 관측 자료를 받아')
   })
 })
 
@@ -175,7 +176,7 @@ describe('survivorRecurrenceNote', () => {
     const note = survivorRecurrenceNote('2015-03-28') as string
     expect(note).toContain('2015-03-28')
     expect(note).toContain('아무리 일러도') // "no earlier than" — the near edge, a bound
-    expect(note).toContain('후속 관측 창') // the follow-up window it opens
+    expect(note).toContain('후속 관측을 시작할 수 있는 가장 이른 때') // the follow-up window it opens
   })
 
   it('says the real recurrence is likely later, never that the next transit is on that date', () => {
