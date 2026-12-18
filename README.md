@@ -63,7 +63,8 @@ TESS 섹터 102–106에서 행성 카탈로그(TOI)에 없는 작은 왜성 328
 | 미등록 별 목록 | KOI/TOI에 없는 별만 모아서, 최신 TESS 섹터로 2주마다 자동 갱신 |
 | 단일 트랜짓 탐색 | 정합 필터 → 5σ → 노이즈를 걸러내는 검사 5개(edge·coherence·flare·symmetry·baseline) |
 
-검사 기준값은 실제 TESS 광도곡선에 가짜 신호를 넣고 다시 찾는 실험으로 정했습니다.
+유의성 문턱과 baseline 기준은 실제 TESS 광도곡선에서 잡음과 진짜 신호를 재서 정했습니다. 나머지 검사가 진짜
+트랜짓을 얼마나 놓치는지는 광도곡선에 가짜 신호를 넣고 다시 찾는 실험으로 확인했습니다.
 처음 나온 "후보"는 원본 데이터를 확인해 보니 노이즈였고, 그걸 걸러내려고 다섯 번째 검사(baseline)를 추가했습니다.
 
 ## 시작하기
@@ -115,7 +116,7 @@ VITE_NASA_API_KEY=your_api_key_here    # https://api.nasa.gov 에서 무료 발�
 | [`docs/architecture.md`](./docs/architecture.md) | 기술 스택과 폴더 구조 |
 | [`docs/maintenance.md`](./docs/maintenance.md) | 자동 갱신, 새 섹터 탐색 절차 |
 | [`docs/deploy.md`](./docs/deploy.md) | 배포와 비용 |
-| [`docs/observations/instrument-log.md`](./docs/observations/instrument-log.md) | 별별 측정 기록 |
+| [`docs/observations/instrument-log.md`](./docs/observations/instrument-log.md) | 별마다 측정한 기록 |
 
 ---
 
@@ -131,12 +132,12 @@ NASA の公開データを使って、系外惑星について学んだり、実
 22 個の星では地球サイズまで、中央値の星では 4.7 R⊕ まで検出できる感度があり、期待検出数は 0.42 件（何も見つからない確率 66%）でした。
 
 **しくみ**：整合フィルタ → 5σ → ノイズを落とす 5 つのチェック（edge・coherence・flare・symmetry・baseline）。
-しきい値は、実際の光度曲線に疑似シグナルを入れて回収する実験で決めました。
+有意性のしきい値と baseline の基準は実際の光度曲線で測って決めました。ほかのチェックが本物のトランジットをどれだけ落とすかは、疑似シグナルを入れて回収する実験で確かめました。
 
 **学習用の画面**：太陽系 3D、N 体重力シミュレーション（RK4）、ブラックホールの重力レンズ（GLSL）、確認済み系外惑星 6,000 件以上のデータベース、光度曲線と BLS、地球周辺の古いロケット機体 391 個の軌道（3D）と処分方向。
 
 **技術**：React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-テスト：pytest 252 / vitest 313（push ごとに CI で実行）
+テスト：pytest 252 / vitest 314（push ごとに CI で実行）
 
 公開サイトはフロントエンドのみです。NASA データを使う画面は、ローカルでバックエンドを起動すると動きます。
 最終報告書は韓国語です：[`docs/report/final-report.md`](./docs/report/final-report.md)
@@ -154,12 +155,12 @@ A web app for learning about exoplanets with NASA's public data, and for searchi
 22 stars were sensitive down to Earth size and the median star to 4.7 R⊕; the expected yield was 0.42 detections (a 66% chance of finding nothing).
 
 **How it works**: matched filter → 5σ → five checks that reject instrument noise (edge, coherence, flare, symmetry, baseline).
-Thresholds were set with injection–recovery tests on real light curves.
+The significance floor and the baseline cut were measured on real light curves; injection–recovery tests measured how many real transits the other checks lose.
 
 **Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, with where each should be disposed of.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
-Tests: pytest 252 / vitest 313, run in CI on every push.
+Tests: pytest 252 / vitest 314, run in CI on every push.
 
 The public site is frontend-only; the NASA-data pages need the backend running locally.
 The final report is in Korean (with an English abstract): [`docs/report/final-report.md`](./docs/report/final-report.md)
