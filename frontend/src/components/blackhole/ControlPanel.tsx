@@ -23,7 +23,7 @@ export function ControlPanel() {
 
   return (
     <div className="absolute bottom-4 md:bottom-6 left-1/2 z-10 -translate-x-1/2 max-w-[calc(100%-1rem)]">
-      <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2 shadow-2xl backdrop-blur-md md:flex-nowrap md:gap-3">
+      <div className="flex flex-wrap items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-white/10 bg-black/40 px-3 py-2 shadow-2xl backdrop-blur-md lg:flex-nowrap md:gap-3">
 
         {/* Reset — return camera + controls to initial state */}
         <button
