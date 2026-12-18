@@ -10,10 +10,11 @@
 Automated transit searches fold a light curve at trial periods and need a dip to repeat, so a
 long-period planet that transits once in a ~27-day TESS sector (a *monotransit*) is left behind.
 We built an independent single-transit search and pointed it at the smallest planet-size dwarfs
-that are **absent from the TOI catalog**, in TESS sectors 102–106. Every threshold in the pipeline
-was set by measurement (injection–recovery and false-alarm runs on real TESS curves):
-a single-event significance floor of 5.0 σ, then five discriminators (segment edge, coherence,
-flare, ingress/egress symmetry, baseline step). Across **328 unique stars** we found
+that are **absent from the TOI catalog**, in TESS sectors 102–106. Each event must clear a
+single-event significance floor of 5.0 σ, then five discriminators (segment edge, coherence,
+flare, ingress/egress symmetry, baseline step). The significance floor and the baseline cut were
+set by measurement on real TESS curves; the other cuts were set from what each artifact looks
+like, and their cost to real transits was measured by injection–recovery. Across **328 unique stars** we found
 **55 significant single events; every one was rejected as instrumental, and zero candidates
 survived.** The null is stated with each star's *measured* sensitivity: 22 stars reached
 Earth size (≤ 1.25 R⊕), the median star reached 4.7 R⊕. An expected-yield estimate from
@@ -34,15 +35,17 @@ candidate. The search tool is still maintained.
 
 ## 2. 방법
 
-파이프라인은 `backend/services/monotransit.py` 하나에 있고, 모든 임계는 실측으로 정했다.
+파이프라인은 `backend/services/monotransit.py` 하나에 있다. 유의성 문턱과 baseline 기준은 실제 곡선에서
+잡음과 진짜 트랜짓을 재서 그 사이로 정했다. 나머지 판별자의 기준은 각 인공물의 모양을 보고 정했고,
+이 기준들 때문에 진짜 트랜짓을 얼마나 놓치는지는 주입-회수 실험으로 쟀다 (sub-11-4).
 
 | 단계 | 무엇을 묻나 | 임계 | 어떻게 정했나 |
 |---|---|---|---|
 | 정합필터 | 곡선 어디에 트랜짓 모양의 딥이 있나 | 지속 0.1·0.2·0.4·0.8일 | 박스 템플릿, 3점 미만은 스파이크 |
 | 유의성 전제조건 | 그 딥이 잡음보다 큰가 | **5.0 σ** | 실제 TESS 곡선 300 epoch: 잡음 최대 2.86, 회수 가능한 가장 얕은 트랜짓(0.4%) 6.52. 그 사이의 값 (sub-11-2) |
 | edge | 관측 구간 경계(다운링크·섹터 끝)에 붙어 있나 | 경계에서 1× 지속시간 이내면 기각 | 계기 회복 인공물 실측 (sub-11-14~16) |
-| coherence | 딥이 한 점에 몰려 있나 | 최심 1점이 60% 초과면 기각 | |
-| flare | 딥보다 큰 양의 튐이 붙어 있나 (플레어 뒤 기저) | 깊이 이상 & 5σ 초과 | |
+| coherence | 딥이 한 점에 몰려 있나 | 최심 1점이 60% 초과면 기각 | 한 점짜리 계기 튐을 거르려고 정한 값 |
+| flare | 딥보다 큰 양의 튐이 붙어 있나 (플레어 뒤 기저) | 깊이 이상 & 5σ 초과 | 플레어 뒤 기저를 거르려고 정한 값 |
 | symmetry | 진입·이탈이 대칭인가 | 비대칭 > 0.5면 기각 | 램프형 인공물 (sub-11-17) |
 | baseline | 양옆 기저선이 같은 높이인가 | 차이가 깊이의 1.0배 초과면 기각 | 주입 트랜짓 ≤0.32 vs 실제 램프 4.67 (sub-11-18) |
 
