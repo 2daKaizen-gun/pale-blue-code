@@ -35,32 +35,32 @@ _TARGETS = [
     {
         "kic_id": 9140402,
         "label": "KIC 9140402",
-        "description": "Known KOI K00928.01 — a short-period (~2.5 d) candidate. Demo target: vet it, then compare your verdict with the catalog.",
-        "hint": "known short-period KOI · demo",
+        "description": "이미 알려진 KOI K00928.01로, 주기가 약 2.5일인 후보입니다. 직접 검사해 보고 카탈로그와 비교해 보세요.",
+        "hint": "알려진 단주기 KOI · 연습용",
     },
     {
         "kic_id": 4936180,
         "label": "KIC 4936180",
-        "description": "Known KOI K00820.01 — a ~4.6-day candidate. Demo target for learning the vetter against a catalogued disposition.",
-        "hint": "known ~4.6d KOI · demo",
+        "description": "이미 알려진 KOI K00820.01로, 주기가 약 4.6일인 후보입니다. 카탈로그의 판정과 비교하며 검사 방법을 익혀 보세요.",
+        "hint": "알려진 4.6일 주기 KOI · 연습용",
     },
     {
         "kic_id": 7380537,
         "label": "KIC 7380537",
-        "description": "Known KOI K00883.01 — a short-period (~2.7 d) candidate. Demo target: form your own verdict, then check it against NASA's.",
-        "hint": "known short-period KOI · demo",
+        "description": "이미 알려진 KOI K00883.01로, 주기가 약 2.7일인 후보입니다. 먼저 직접 판정하고 NASA의 판정과 비교해 보세요.",
+        "hint": "알려진 단주기 KOI · 연습용",
     },
     {
         "kic_id": 11446443,
         "label": "KIC 11446443",
-        "description": "Known confirmed planet K00001.01 (Kepler-1b / TrES-2b). Demo target: the vetter should call this a strong candidate.",
-        "hint": "known confirmed planet · demo",
+        "description": "이미 확인된 행성 K00001.01 (Kepler-1b / TrES-2b)입니다. 검사 결과가 ‘신뢰할 만한 후보’로 나와야 합니다.",
+        "hint": "확인된 행성 · 연습용",
     },
     {
         "kic_id": 10583180,
         "label": "KIC 10583180",
-        "description": "Known KOI K00748.01. Demo target: form your own verdict, then compare with NASA's disposition in the cross-check.",
-        "hint": "known KOI · demo",
+        "description": "이미 알려진 KOI K00748.01입니다. 직접 판정한 뒤 KOI 비교에서 NASA의 판정과 맞춰 보세요.",
+        "hint": "알려진 KOI · 연습용",
     },
 ]
 
