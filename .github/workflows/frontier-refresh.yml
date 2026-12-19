@@ -4,10 +4,15 @@ name: Refresh frontier pool
 # TESS releases a new sector ~every 27 days; this reruns the builder twice a month
 # and commits only when the pool's *content* actually changed (a new sector or a
 # different star set) — never for a build-timestamp-only diff.
+#
+# The schedule is off since v1.1 (2026-12-20): the project is finished for now,
+# and a finished project should not keep committing to main on its own.
+# Run it by hand from the Actions tab, or restore the two schedule lines below
+# to turn the twice-monthly refresh back on.
 on:
-  schedule:
-    - cron: '0 6 1,15 * *'   # 06:00 UTC on the 1st and 15th (~biweekly)
-  workflow_dispatch: {}       # allow a manual run from the Actions tab
+  # schedule:
+  #   - cron: '0 6 1,15 * *'   # 06:00 UTC on the 1st and 15th (~biweekly)
+  workflow_dispatch: {}       # manual run from the Actions tab
 
 permissions:
   contents: write             # to commit + push the refreshed pool

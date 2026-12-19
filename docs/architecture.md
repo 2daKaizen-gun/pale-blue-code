@@ -28,7 +28,7 @@
 |---|---|
 | Frontend 배포 | Vercel |
 | Backend 배포 | Railway (데모할 때만 켠다. 평소에는 로컬에서 실행) |
-| CI | GitHub Actions: pytest, eslint, vitest, build, 프론티어 풀 2주마다 자동 갱신 |
+| CI | GitHub Actions: pytest, eslint, vitest, build, 프론티어 풀 갱신 (v1.1부터 수동 실행) |
 | 버전 관리 | GitHub |
 
 
@@ -41,7 +41,7 @@ pale-blue-code/
 │
 ├── .github/workflows/
 │   ├── ci.yml                       push와 PR마다 pytest, eslint, build, vitest
-│   └── frontier-refresh.yml         프론티어 풀을 2주마다 자동 갱신 (Phase 10)
+│   └── frontier-refresh.yml         프론티어 풀 갱신 (Phase 10, v1.1부터 수동 실행)
 │
 ├── scripts/                         오프라인 도구. 사이트와 서버는 여기서 커밋한 결과만 읽는다
 │   ├── download_koi_catalog.py      KOI 스냅샷 내려받기
@@ -136,7 +136,7 @@ pale-blue-code/
     │   ├── koi_catalog.csv          KOI 스냅샷 (kepid/kepoi/disposition/period)
     │   ├── toi_catalog.csv          TOI 스냅샷 (tid/toi/disposition/period, Phase 10)
     │   ├── frontier_seeds.json      KOI에 없는 Kepler 별 목록 (Phase 9-B)
-    │   ├── frontier_seeds_tess.json TOI에 없는 TESS 별 목록. 최신 섹터, 2주마다 자동 갱신 (Phase 10)
+    │   ├── frontier_seeds_tess.json TOI에 없는 TESS 별 목록. 최신 섹터, 갱신은 v1.1부터 수동 (Phase 10)
     │   ├── pool_s0104.json          섹터 104 왜성 풀 (git 기록에서 복원, 100/100 검색 완료)
     │   ├── pool_s0105.json          섹터 105 왜성 풀 (git 기록에서 복원, 100/100 검색 완료)
     │   ├── pool_s0103.json          섹터 103 왜성 풀 (--pool, sub-11-21, 100/100 검색 완료)

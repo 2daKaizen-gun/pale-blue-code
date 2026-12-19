@@ -60,7 +60,7 @@ TESS 섹터 102–106에서 행성 카탈로그(TOI)에 없는 작은 왜성 328
 | | |
 |---|---|
 | 반복 트랜짓 판별 | 홀짝·2차 식·모양·크기 검사 + 검출 유의성 (NASA 방식 재구현) |
-| 미등록 별 목록 | KOI/TOI에 없는 별만 모아서, 최신 TESS 섹터로 2주마다 자동 갱신 |
+| 미등록 별 목록 | KOI/TOI에 없는 별만 모아서, 최신 TESS 섹터로 갱신 (v1.1부터 수동 실행) |
 | 단일 트랜짓 탐색 | 정합 필터 → 5σ → 노이즈를 걸러내는 검사 5개(edge·coherence·flare·symmetry·baseline) |
 
 유의성 문턱과 baseline 기준은 실제 TESS 광도곡선에서 잡음과 진짜 신호를 재서 정했습니다. 나머지 검사가 진짜
@@ -114,7 +114,7 @@ VITE_NASA_API_KEY=your_api_key_here    # https://api.nasa.gov 에서 무료 발�
 | [`docs/report/final-report.md`](./docs/report/final-report.md) | 최종 보고서 |
 | [`docs/journey.md`](./docs/journey.md) | 개발 과정과 탐색 기록 |
 | [`docs/architecture.md`](./docs/architecture.md) | 기술 스택과 폴더 구조 |
-| [`docs/maintenance.md`](./docs/maintenance.md) | 자동 갱신, 새 섹터 탐색 절차 |
+| [`docs/maintenance.md`](./docs/maintenance.md) | 별 목록 갱신, 새 섹터 탐색 절차, 후보가 나왔을 때 |
 | [`docs/deploy.md`](./docs/deploy.md) | 배포와 비용 |
 | [`docs/observations/instrument-log.md`](./docs/observations/instrument-log.md) | 별마다 측정한 기록 |
 
@@ -151,13 +151,13 @@ NASA の公開データを使って、系外惑星について学んだり、実
 A web app for learning about exoplanets with NASA's public data, and for searching for new ones.
 
 **Result**: I ran a single-transit search on 328 small dwarf stars in TESS sectors 102–106 that are not in the TOI catalog.
-55 signals stood out, all of them instrument noise, so there are 0 candidates.
-22 stars were sensitive down to Earth size and the median star to 4.7 R⊕; the expected yield was 0.42 detections (a 66% chance of finding nothing).
+55 signals stood out. Every one of them was instrument noise, so 0 candidates remain.
+On 22 stars the search could have seen an Earth-size planet; on the median star, nothing smaller than 4.7 R⊕. The expected yield was 0.42 detections (a 66% chance of finding nothing).
 
 **How it works**: matched filter → 5σ → five checks that reject instrument noise (edge, coherence, flare, symmetry, baseline).
 The significance floor and the baseline cut were measured on real light curves; injection–recovery tests measured how many real transits the other checks lose.
 
-**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, with where each should be disposed of.
+**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, each with where it should go (down, farther out, or left alone) and why.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
 Tests: pytest 252 / vitest 314, run in CI on every push.

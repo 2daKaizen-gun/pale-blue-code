@@ -24,6 +24,7 @@ describe('resolveApiConfig', () => {
     expect(c.baseUrl).toBe(LOCAL_DEFAULT)
     expect(c.misconfigured).toBe(true)
     expect(c.reason).toMatch(/VITE_API_BASE_URL/)
+    expect(c.reason).toMatch(/다시 배포/)
   })
 
   it('prod + explicit localhost → flagged (a hosted page cannot reach localhost)', () => {
@@ -35,6 +36,8 @@ describe('resolveApiConfig', () => {
       const c = resolveApiConfig({ raw, prod: true })
       expect(c.misconfigured).toBe(true)
       expect(c.baseUrl).toBe(raw)
+      expect(c.reason).toContain(raw)
+      expect(c.reason).toMatch(/로컬 주소/)
     }
   })
 

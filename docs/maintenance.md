@@ -1,7 +1,9 @@
 # 유지 모드 (v1.0 이후)
 
-> 2026-09-27, v1.0. 결과는 [`report/final-report.md`](./report/final-report.md)에 정리했고, 탐색 도구는 그 뒤에도
-> 계속 돌아간다. 이 문서는 그 도구를 운영하는 방법이다.
+> 2026-09-27, v1.0. 결과는 [`report/final-report.md`](./report/final-report.md)에 정리했다.
+> 2026-12-20, v1.1. 여기서 한 번 완성했다. 자동으로 도는 갱신은 껐고, 필요하면 이 문서대로 다시 켜서
+> 이어 갈 수 있다. 멈춘 섹터별 진행 상황은 [`observations/instrument-log.md`](./observations/instrument-log.md)
+> 마지막 절에 있다.
 
 ---
 
@@ -9,14 +11,17 @@
 
 | 무엇 | 언제 | 어디 |
 |---|---|---|
-| 프론티어 풀(탐색할 별 목록) 갱신: 최신 TESS 섹터에서 TOI에 없는 작은 왜성 100개 | 매월 1일과 15일 06:00 UTC (MAST 연결이 끊기면 3번까지 다시 시도) | `.github/workflows/frontier-refresh.yml` → `backend/data/frontier_seeds_tess.json` |
 | CI: pytest, eslint, vitest, 프로덕션 빌드 | push와 PR마다 | `.github/workflows/ci.yml` |
+| 프론티어 풀(탐색할 별 목록) 갱신: 최신 TESS 섹터에서 TOI에 없는 작은 왜성 100개 | **v1.1부터 수동으로만.** Actions 탭에서 직접 실행한다 (MAST 연결이 끊기면 3번까지 다시 시도) | `.github/workflows/frontier-refresh.yml` → `backend/data/frontier_seeds_tess.json` |
+
+갱신 Action은 원래 매월 1일과 15일 06:00 UTC에 돌았다. 다시 켜려면 워크플로 파일에서 주석 처리한
+`schedule:`과 `cron:` 두 줄을 되살린다. 마지막 자동 갱신은 2026-12-16이고, 그때 풀이 섹터 109로 바뀌었다.
 
 갱신 Action은 목록 내용이 바뀔 때만 커밋한다. 시각만 바뀌었으면 커밋하지 않는다. 새 섹터가 나왔는지는
 `git log -- backend/data/frontier_seeds_tess.json`로 확인한다.
 
-> 주의: Railway가 GitHub 자동 배포에 연결돼 있으면, Action이 `main`에 커밋할 때 백엔드가 다시 켜진다.
-> 연결을 끊지 않았다면 Railway 대시보드에서 확인한다([`deploy.md`](./deploy.md)).
+> 주의: Railway가 GitHub 자동 배포에 연결돼 있으면, `main`에 커밋이 들어갈 때(갱신 Action 포함) 백엔드가
+> 다시 켜진다. 연결을 끊지 않았다면 Railway 대시보드에서 확인한다([`deploy.md`](./deploy.md)).
 
 ---
 
@@ -68,7 +73,21 @@ python ../scripts/export_survey.py      # 섹터를 더하려면 --pool 로 전�
    알 수 있는 값(가능한 가장 짧은 주기, 가장 높은 평형온도, 다음 통과가 가장 빨리 올 날짜)도 함께 적는다.
    사냥 화면의 브리핑에 같은 값이 나온다.
 4. **ExoFOP-TESS / TFOP**에 넘겨 추가 관측을 받는다. 광도곡선만으로는 행성으로 확정할 수 없으니,
-   이 단계에서는 "행성"이 아니라 "후보"라고 부른다.
+   이 단계에서는 "행성"이 아니라 "후보"라고 부른다. 2026-12-20에 공식 페이지에서 확인한 절차는 아래와 같다.
+   - **바로 올릴 수는 없다.** ExoFOP-TESS는 커뮤니티 후보(CTOI)를 2026-08-19부터 다시 받는데, 먼저
+     동료 심사를 거친 학술지에 실려 온라인으로 볼 수 있어야 하고, 올리기 전에 승인을 받아야 한다
+     ("Published Candidate Upload Request" 양식). 그러니 순서는 논문, 승인 요청, 업로드다.
+     (<https://exofop.ipac.caltech.edu/tess/>, <https://exofop.ipac.caltech.edu/tess/candidate_help.php>)
+   - **올리는 내용:** TIC 이름(TID.nn), 발견 출처, 태그, 논문 URL, 첫 메모가 필수다. 궤도 주기(일), 통과 중심
+     시각(BJD), 깊이(ppm) 중 두 개 이상이 있어야 한다. 광도곡선 그림 같은 자료는 같은 태그로 그 별에 붙인다.
+   - **단일 트랜짓의 한계:** TOI 작업 그룹이 CTOI로 검토하려면 주기, 통과 시각, 깊이, 지속시간 네 값이 모두
+     있어야 한다. 주기를 모르는 단일 트랜짓은 두 값만으로 등록은 되지만 TOI 검토 대상은 아니다. 주기를 모를 때
+     어떻게 적는지는 페이지에 없었다.
+   - **TFOP:** 후보를 추가 관측하는 그룹이고, 하위 그룹 다섯 개가 지상 측광(SG1), 분광(SG2), 고해상도
+     영상(SG3), 시선속도(SG4), 우주 망원경 측광(SG5)을 맡는다. 관측 장비가 없는 사람도 "general" 회원으로
+     지원할 수 있다. (<https://tess.mit.edu/followup/>, <https://tess.mit.edu/followup/apply-join-tfop/>)
+   - **확인하지 못한 것:** 일괄 업로드 파일 형식, 로그인 절차, CTOI가 TOI가 되는 과정. 후보가 실제로 나오면
+     그때 다시 확인한다.
 
 ---
 

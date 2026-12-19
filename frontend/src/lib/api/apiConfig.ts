@@ -34,7 +34,7 @@ export function resolveApiConfig(env: { raw: string | undefined; prod: boolean }
       baseUrl: LOCAL_DEFAULT,
       misconfigured: env.prod,
       reason: env.prod
-        ? 'VITE_API_BASE_URL is not set — this production build is calling the local dev server (localhost:8000), so every backend feature is offline. Set it to the hosted backend URL and redeploy.'
+        ? 'VITE_API_BASE_URL이 비어 있어서 배포된 사이트가 로컬 개발 서버(localhost:8000)를 부르고 있습니다. 그래서 백엔드 기능이 모두 꺼져 있습니다. 배포한 백엔드 주소를 넣고 다시 배포해 주세요.'
         : null,
     }
   }
@@ -43,7 +43,7 @@ export function resolveApiConfig(env: { raw: string | undefined; prod: boolean }
     return {
       baseUrl: raw,
       misconfigured: true,
-      reason: `VITE_API_BASE_URL points at a local address (${raw}) in a production build — a hosted page cannot reach a backend on localhost. Set it to the public backend URL and redeploy.`,
+      reason: `VITE_API_BASE_URL이 로컬 주소(${raw})를 가리키고 있습니다. 배포된 사이트에서는 localhost의 백엔드에 닿을 수 없습니다. 공개 백엔드 주소를 넣고 다시 배포해 주세요.`,
     }
   }
 
