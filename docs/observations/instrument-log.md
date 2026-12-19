@@ -1229,3 +1229,26 @@ Final state of the hunt, across every sector pool, deduplicated by TIC and compu
 Earth size · median sensitivity 4.7 R⊕.** Expected yield from occurrence × geometry × observed time ×
 these floors: **0.42 detections, P(zero) = 66%** (`scripts/expected_yield.py`). Both searches stop here
 for v1.0 and continue in maintenance mode. Record: `docs/report/final-report.md`.
+
+## Where every sweep stopped (2026-12-20, v1.1)
+
+The hunt is paused here. Nothing is being searched, and the scheduled pool refresh is off
+(`.github/workflows/frontier-refresh.yml` now runs only by hand). Each count below was recomputed from
+the caches with `tally_hunt.py --pool`, not copied from earlier entries.
+
+```
+sector 102  pool_s0102.json            26 of 100   12 quiet · 11 insignificant · 3 rejected · 0 candidates
+sector 106  pool_s0106.json            12 of 100    5 quiet ·  4 insignificant · 3 rejected · 0 candidates
+sector 107  pool_s0107.json             3 of 100    1 quiet ·  2 insignificant · 0 rejected · 0 candidates
+sector 109  frontier_seeds_tess.json    0 of 100   not started
+(sectors 103, 104 and 105 are complete, 100 of 100 each)
+```
+
+Sector 107 was frozen to its own file on 2026-10-17, but no batch was ever run on it. Its three
+searched stars are stars already searched in the sector 102–106 pools; the mono cache is keyed by TIC,
+so a star searched once counts in every pool that lists it. The deduplicated total is therefore
+unchanged: **328 stars searched, 0 candidates**, the same as the final report. Sector 108 has no pool
+file. The refresh Action went from 107 straight to 109.
+
+To pick any of this up again, follow `docs/maintenance.md` §2: freeze the sector's pool to its own
+file, then fetch, search and tally in batches of eight.
