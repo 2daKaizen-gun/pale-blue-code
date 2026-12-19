@@ -151,13 +151,13 @@ NASA の公開データを使って、系外惑星について学んだり、実
 A web app for learning about exoplanets with NASA's public data, and for searching for new ones.
 
 **Result**: I ran a single-transit search on 328 small dwarf stars in TESS sectors 102–106 that are not in the TOI catalog.
-55 signals stood out, all of them instrument noise, so there are 0 candidates.
-22 stars were sensitive down to Earth size and the median star to 4.7 R⊕; the expected yield was 0.42 detections (a 66% chance of finding nothing).
+55 signals stood out. Every one of them was instrument noise, so 0 candidates remain.
+On 22 stars the search could have seen an Earth-size planet; on the median star, nothing smaller than 4.7 R⊕. The expected yield was 0.42 detections (a 66% chance of finding nothing).
 
 **How it works**: matched filter → 5σ → five checks that reject instrument noise (edge, coherence, flare, symmetry, baseline).
 The significance floor and the baseline cut were measured on real light curves; injection–recovery tests measured how many real transits the other checks lose.
 
-**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, with where each should be disposed of.
+**Learning pages**: 3D solar system, N-body gravity (RK4), black-hole lensing (GLSL), a database of 6,000+ confirmed exoplanets, light curves and BLS, and 391 old rocket bodies around Earth in 3D, each with where it should go (down, farther out, or left alone) and why.
 
 **Stack**: React 19 · TypeScript · Three.js · GLSL · D3 · FastAPI · Python · NumPy · lightkurve · astroquery
 Tests: pytest 252 / vitest 314, run in CI on every push.
