@@ -60,7 +60,7 @@ TESS 섹터 102–106에서 행성 카탈로그(TOI)에 없는 작은 왜성 328
 | | |
 |---|---|
 | 반복 트랜짓 판별 | 홀짝·2차 식·모양·크기 검사 + 검출 유의성 (NASA 방식 재구현) |
-| 미등록 별 목록 | KOI/TOI에 없는 별만 모아서, 최신 TESS 섹터로 2주마다 자동 갱신 |
+| 미등록 별 목록 | KOI/TOI에 없는 별만 모아서, 최신 TESS 섹터로 갱신 (v1.1부터 수동 실행) |
 | 단일 트랜짓 탐색 | 정합 필터 → 5σ → 노이즈를 걸러내는 검사 5개(edge·coherence·flare·symmetry·baseline) |
 
 유의성 문턱과 baseline 기준은 실제 TESS 광도곡선에서 잡음과 진짜 신호를 재서 정했습니다. 나머지 검사가 진짜
@@ -114,7 +114,7 @@ VITE_NASA_API_KEY=your_api_key_here    # https://api.nasa.gov 에서 무료 발�
 | [`docs/report/final-report.md`](./docs/report/final-report.md) | 최종 보고서 |
 | [`docs/journey.md`](./docs/journey.md) | 개발 과정과 탐색 기록 |
 | [`docs/architecture.md`](./docs/architecture.md) | 기술 스택과 폴더 구조 |
-| [`docs/maintenance.md`](./docs/maintenance.md) | 자동 갱신, 새 섹터 탐색 절차 |
+| [`docs/maintenance.md`](./docs/maintenance.md) | 별 목록 갱신, 새 섹터 탐색 절차, 후보가 나왔을 때 |
 | [`docs/deploy.md`](./docs/deploy.md) | 배포와 비용 |
 | [`docs/observations/instrument-log.md`](./docs/observations/instrument-log.md) | 별마다 측정한 기록 |
 

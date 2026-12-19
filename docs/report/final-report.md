@@ -142,9 +142,11 @@ PDCSAP가 SAP보다 나음), detrend 창(+0.000 R⊕), 다중섹터 스티칭(�
 
 ## 8. 앞으로
 
-2주마다 GitHub Actions가 최신 TESS 섹터로 표적 풀을 갱신한다. 새 섹터는 명령 몇 줄로 살펴볼 수 있고,
-절차는 [`docs/maintenance.md`](../maintenance.md)에 있다. 유의성 문턱과 다섯 판별자를 모두 통과한
-이벤트가 나오면 raw 곡선을 사람이 직접 확인하고, 지구 크기 dossier에 올린 뒤 ExoFOP/TFOP에 전달한다.
+표적 풀을 최신 TESS 섹터로 바꾸는 GitHub Actions는 v1.1(2026-12-20)부터 손으로만 돌린다. 새 섹터는
+명령 몇 줄로 살펴볼 수 있고, 절차는 [`docs/maintenance.md`](../maintenance.md)에 있다. 유의성 문턱과 다섯
+판별자를 모두 통과한 이벤트가 나오면 raw 곡선을 사람이 직접 확인하고, 지구 크기 dossier에 올린다.
+ExoFOP-TESS에 커뮤니티 후보로 올리려면 먼저 학술지에 실려야 하고, 주기를 모르는 단일 트랜짓은 TOI 검토
+대상이 아니다(maintenance §3).
 
 ---
 

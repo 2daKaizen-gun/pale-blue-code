@@ -93,6 +93,6 @@ free tier (Trial ~$5 credit, then Hobby ~$5/mo). So we run it like this:
   The frontend stays up for free; only the backend is turned on and off. Pages that never call the
   backend show no notice. The list is `SERVER_FREE_PATHS` in
   `frontend/src/components/system/backendStatus.ts`.
-- **Auto-redeploy:** a push to `main` (including the biweekly `frontier-refresh`
-  Action when a new TESS sector lands) starts Railway again. To keep it off for good,
+- **Auto-redeploy:** a push to `main` (including a `frontier-refresh` run that finds
+  a new TESS sector; since v1.1 that Action only runs by hand) starts Railway again. To keep it off for good,
   disconnect GitHub auto-deploy on the service; then only a manual Redeploy runs it.
